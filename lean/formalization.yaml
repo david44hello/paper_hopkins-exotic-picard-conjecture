@@ -1,0 +1,176 @@
+version: v0.4
+project:
+  name: Central cochain homotopy, optimal p-adic central annihilators, compact Z_p-Nakayama, finite Z_p-algebra unit groups, profinite splitting, and filtered p-group bounds for Hopkins's exotic Picard conjecture
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the unconditional HopkinsExoticPicard proof modules (CentralHomotopy,
+    ProfiniteCohomology, PadicUnitGroup, ProfiniteStructure, and
+    FiltrationBounds, backed by Core, with zero external-input interfaces).
+    Lean proves six unconditional pure-Mathlib mathematical pillars of
+    Hopkins's (1994) Exotic Picard Conjecture Is True at All Primes and
+    Heights: (1) explicit inhomogeneous central contracting homotopy
+    d^(a-1) h^(a-1) + h^a d^a = z * f - f, continuity preservation, and cocycle
+    annihilation (Appendix A.1, Section 3.2, Eq. (3.5)); (2) exact
+    achievability and optimality of central-annihilator p-adic exponents
+    e_p(t) over Z_p^x and resulting finite abelian p-group module annihilation
+    (Eq. (1.2), Section 3.2); (3) Mittag-Leffler lim^1 = 0, finiteness implies
+    Mittag-Leffler, and compact Hausdorff Z_p-Nakayama finite generation
+    (Sections 3.1, 3.3); (4) Hensel-Newton p-th power inclusion
+    1 + p q_0 A subset (1 + q_0 A)^p and full additive unit-group structure
+    theorem A^x = Z_p^d x T for finite commutative Z_p-algebras with T finite
+    and d = dim_{Q_p}(Q_p tensor_{Z_p} A) (Lemma 6.1, Section 6.2,
+    Appendix A.2, Eq. (A.1)); (5) profinite abelian extension splitting
+    P = Z_p^r x T, coprime canonical torsion splitting, exact p = 2 torsion
+    classification for n >= 3, and the Proposition 4.2(1) short-exact-sequence
+    snake kernel isomorphism (Sections 4.1, 6.1); and (6) filtered finite
+    abelian p-group length bound L_{n,p}(k), exponent bound M_{n,p}(k), and
+    large-prime vanishing L = 0, M = 1 (Section 5.3, Theorem 1.2(1),(2),(4)).
+    Published external chromatic homotopy theory inputs remain outside the
+    comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AT, math.NT]
+  msc2020: [55P42, 55P43, 55T15, 11S25, 20J06]
+sources:
+- title: "Hopkins's (1994) Exotic Picard Conjecture Is True at All Primes and Heights"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25195396
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25195396
+  relationship: formalizes
+  note: >-
+    Public v1.02 TeX (main commit a03224350ed7d778f29d6ef0a495f62f5858b3a2,
+    hopkins_exotic_picard_v1.02.tex), Sections 1.2, 3.1-3.3, 4.1, 5.3,
+    6.1-6.2, and Appendices A.1-A.2: Theorems 1.1-1.5, Proposition 4.2(1),
+    Lemma 6.1, and Eqs. (1.1), (1.2), (3.5), (A.1).
+- title: "Homotopy fixed point spectra for closed subgroups of the Morava stabilizer groups"
+  authors: [Ethan S. Devinatz, Michael J. Hopkins]
+  id: 10.1016/s0040-9383(03)00029-6
+  type: paper
+  location: https://doi.org/10.1016/s0040-9383(03)00029-6
+  relationship: background
+  note: Homotopy fixed point spectra and descent spectral sequences for Morava stabilizer subgroups.
+- title: "The Galois group of a stable homotopy theory"
+  authors: [Akhil Mathew]
+  id: 10.1016/j.aim.2015.12.017
+  type: paper
+  location: https://doi.org/10.1016/j.aim.2015.12.017
+  relationship: background
+  note: Descendability and uniform horizontal vanishing lines in chromatic homotopy theory.
+- title: "The Picard group of topological modular forms via descent theory"
+  authors: [Akhil Mathew, Vesna Stojanoska]
+  id: 10.2140/gt.2016.20.3133
+  type: paper
+  location: https://doi.org/10.2140/gt.2016.20.3133
+  relationship: background
+  note: Descent spectral sequence and truncation comparison for Picard spectra.
+- title: "On Hopkins’ Picard groups for the prime 3 and chromatic level 2"
+  authors: [Paul Goerss, Hans-Werner Henn, Mark Mahowald, Charles Rezk]
+  id: 10.1112/jtopol/jtu024
+  type: paper
+  location: https://doi.org/10.1112/jtopol/jtu024
+  relationship: background
+  note: Height-2 exotic K(2)-local Picard group computation at the prime 3.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Central cochain homotopy, optimal p-adic central annihilators, compact Z_p-Nakayama, finite Z_p-algebra unit groups, profinite splitting, and filtered p-group bounds
+  abstract: >-
+    Lean proves six unconditional pure-Mathlib mathematical pillars of
+    Hopkins's (1994) Exotic Picard Conjecture Is True at All Primes and
+    Heights: explicit central cochain homotopy and cohomology annihilation,
+    optimal p-adic central-annihilator exponents e_p(t), Mittag-Leffler
+    lim^1 = 0 and compact Hausdorff Z_p-Nakayama, the full unit-group
+    structure theorem A^x = Z_p^d x T for finite commutative Z_p-algebras,
+    profinite abelian extension splitting with torsion classification and
+    short-exact snake kernel isomorphism, and filtered finite abelian p-group
+    length/exponent bounds with large-prime vanishing, using zero custom
+    definitions and zero custom axioms.
+status:
+  completeness: partial
+  scope: >-
+    HopkinsExoticPicardTarget.hopkins_exotic_picard_core_engines alone is
+    compared. Zero custom definitions, zero custom interface structures, and
+    zero custom axioms are used. RegistryChallenge imports only Mathlib and
+    contains one intentional comparison placeholder. RegistrySolution imports
+    Mathlib together with the unconditional modules
+    HopkinsExoticPicard.{CentralHomotopy,ProfiniteCohomology,PadicUnitGroup,
+    ProfiniteStructure,FiltrationBounds} (backed by HopkinsExoticPicard.Core),
+    with zero open proofs and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone HopkinsExoticPicardTarget formalization and its
+      unconditional HopkinsExoticPicard proof modules. Separate Google Gemini
+      sessions independently reviewed the statement, scope, and package and
+      verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The formalization establishes the six unconditional pure-Mathlib
+    mathematical pillars of Sections 1.2, 3.1-3.3, 4.1, 5.3, 6.1-6.2, and
+    Appendices A.1-A.2 (Theorems 1.1-1.5 cores, Proposition 4.2(1), Lemma 6.1,
+    and Eqs. (1.1), (1.2), (3.5), (A.1)) verbatim with zero custom definitions.
+    Published external chromatic homotopy theory inputs (mod-p stabilizer
+    cohomology finiteness, pro-etale Picard descent spectral sequences,
+    Mathew-Stojanoska truncation equivalences, uniform horizontal vanishing
+    lines, algebraic Picard computations, and Gross-Hopkins duality) remain
+    outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent sessions checked all six pillars of
+    HopkinsExoticPicardTarget.hopkins_exotic_picard_core_engines and verified
+    exact scope and printed numbering against public v1.02.
+alignment:
+  namespace: HopkinsExoticPicardTarget
+  statements:
+  - source: >-
+      (1) Explicit inhomogeneous central cochain homotopy d^(a-1) h^(a-1) +
+      h^a d^a = z * f - f, continuity preservation, and cocycle annihilation
+      (Appendix A.1, Section 3.2, Eq. (3.5)). (2) Optimal central-annihilator
+      p-adic exponents e_p(t) achievability, optimality, and finite abelian
+      p-group module annihilation (Eq. (1.2), Section 3.2). (3) Mittag-Leffler
+      lim^1 = 0, finiteness implies Mittag-Leffler, and compact Hausdorff
+      Z_p-Nakayama finite generation (Sections 3.1, 3.3). (4) Hensel-Newton
+      p-th power inclusion and full unit-group structure theorem
+      Additive A^x = Z_p^d x T for finite commutative Z_p-algebras (Lemma 6.1,
+      Section 6.2, Appendix A.2, Eq. (A.1)). (5) Profinite abelian extension
+      splitting P = Z_p^r x T, coprime canonical torsion splitting, exact
+      p = 2 torsion classification for n >= 3, and Proposition 4.2(1)
+      short-exact snake kernel isomorphism (Sections 4.1, 6.1). (6) Filtered
+      finite abelian p-group length bound L_{n,p}(k), exponent bound
+      M_{n,p}(k), and large-prime vanishing L = 0, M = 1 (Section 5.3,
+      Theorem 1.2(1),(2),(4)).
+    lean: HopkinsExoticPicardTarget.hopkins_exotic_picard_core_engines
+    module: RegistryChallenge
+    status: proved

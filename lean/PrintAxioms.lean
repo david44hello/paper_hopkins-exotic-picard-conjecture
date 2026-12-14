@@ -1,0 +1,26 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import HopkinsExoticPicard
+import RegistrySolution
+
+#check @HopkinsExoticPicardTarget.hopkins_exotic_picard_core_engines
+#print axioms HopkinsExoticPicardTarget.hopkins_exotic_picard_core_engines
+
+#check @HopkinsExoticPicard.central_cochain_homotopy_and_annihilation
+#print axioms HopkinsExoticPicard.central_cochain_homotopy_and_annihilation
+
+#check @HopkinsExoticPicard.padic_central_annihilator_exponent_optimal
+#print axioms HopkinsExoticPicard.padic_central_annihilator_exponent_optimal
+
+#check @HopkinsExoticPicard.compact_nakayama_and_mittag_leffler
+#print axioms HopkinsExoticPicard.compact_nakayama_and_mittag_leffler
+
+#check @HopkinsExoticPicard.unit_group_finite_zp_algebra
+#print axioms HopkinsExoticPicard.unit_group_finite_zp_algebra
+
+#check @HopkinsExoticPicard.profinite_abelian_extension_splitting
+#print axioms HopkinsExoticPicard.profinite_abelian_extension_splitting
+
+#check @HopkinsExoticPicard.filtered_pgroup_bounds_and_large_prime_vanishing
+#print axioms HopkinsExoticPicard.filtered_pgroup_bounds_and_large_prime_vanishing

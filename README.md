@@ -1,28 +1,18 @@
-# Hopkins's (1994) Exotic Picard Conjecture Is True at All Primes and Heights
+# Central cochain homotopy, optimal `p`-adic central annihilators, compact `ℤ_p`-Nakayama, finite `ℤ_p`-algebra unit groups, profinite splitting, and filtered `p`-group bounds for Hopkins's exotic Picard conjecture
 
-**Author:** Dave Goel (ORCID: 0009-0008-7568-1943)  
-**Version:** `v1.02` (December 14, 2026)  
-**Zenodo Concept DOI:** https://doi.org/10.5281/zenodo.25195396  
-**Hexagon:** https://hexagonmath.org/2612.02046
+The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the unconditional `HopkinsExoticPicard` proof modules. Lean proves six unconditional pure-Mathlib mathematical pillars of [*Hopkins's (1994) Exotic Picard Conjecture Is True at All Primes and Heights*](https://doi.org/10.5281/zenodo.25195396): explicit central cochain homotopy and cohomology annihilation (Appendix A.1, Section 3.2, Eq. (3.5)), optimal central-annihilator `p`-adic exponents `e_p(t)` (Eq. (1.2), Section 3.2), Mittag–Leffler `lim^1 = 0` and compact Hausdorff `ℤ_p`-Nakayama (Sections 3.1, 3.3), the unit group structure theorem `A^× ≃+ ℤ_p^d × T` for finite commutative `ℤ_p`-algebras (Lemma 6.1, Section 6.2, Appendix A.2, Eq. (A.1)), profinite abelian extension splitting with torsion classification and Proposition 4.2(1) snake kernel isomorphism (Sections 4.1, 6.1), and filtered finite abelian `p`-group length/exponent bounds with large-prime vanishing (Section 5.3, Theorem 1.2(1),(2),(4)).
 
-## Abstract
+| Pillar | Verified result |
+|---|---|
+| Central cochain homotopy & cohomology annihilation (App. A.1, §3.2, Eq. (3.5)) | Constructs the explicit inhomogeneous central contracting homotopy `h^a` satisfying `d^{a-1}(h^{a-1} f) + h^a(d^a f) = z • f - f` for every `z ∈ Z(G)` (and `h^0(d^0 f) = z • f - f` at `a = 0`), proves continuity preservation for topological `G, M`, and deduces cocycle annihilation. |
+| Optimal central-annihilator `p`-adic exponents `e_p(t)` (Eq. (1.2), §3.2) | Proves exact achievability (`∃ z u : ℤ_[p]ˣ, z^{-t} - 1 = p^{e_p(t)} u`) and optimality (`∀ z : ℤ_[p]ˣ`, `p^{e_p(t)}` divides `z^{-t} - 1`) for every prime `p` and nonzero `t ∈ ℤ`, forcing any `ℤ_p`-module killed by `z^{-t} - 1` to be `p^{e_p(t)}`-torsion, trivial for `p > 2` with `p - 1` not dividing `t`, and a finite abelian `p`-group when finitely generated over `ℤ_p`. |
+| Mittag–Leffler `lim^1 = 0` & compact Hausdorff `ℤ_p`-Nakayama (§§3.1, 3.3) | Proves that every Mittag–Leffler sequential inverse system of abelian groups has surjective Milnor shift (`lim^1 = 0`), every inverse system of finite abelian groups is Mittag–Leffler, and every compact Hausdorff `ℤ_p`-module with open submodule basis `U_r ⊇ p^r H` and finite `H / pH` is finitely generated over `ℤ_p`. |
+| Unit group structure theorem for finite commutative `ℤ_p`-algebras (Lem. 6.1, §6.2, App. A.2, Eq. (A.1)) | Proves the Hensel–Newton `p`-th power inclusion `1 + p q_0 A ⊆ (1 + q_0 A)^p` (`q_0 = 4` for `p = 2`, `q_0 = p` for `p > 2`) and the full additive unit-group decomposition `Additive Aˣ ≃+ ℤ_p^d × T` with `T` finite and `d = dim_{ℚ_p}(ℚ_p ⊗_{ℤ_p} A)`. |
+| Profinite abelian extension splitting & Prop. 4.2(1) snake kernel iso (§§4.1, 6.1) | Proves profinite splitting `P ≃+ ℤ_p^r × T` with `card T = card (ker ε) · card F`, coprime canonical splitting `T ≃+ F × K`, exact `p = 2, n ≥ 3` splitting `T ≃+ ZMod (2^n - 1) × T_2` with `card T_2 = 4 · card K`, and the short-exact-sequence ladder snake kernel isomorphism `fA.ker ≃+ fB.ker`. |
+| Filtered finite abelian `p`-group bounds & large-prime vanishing (§5.3, Thm. 1.2(1),(2),(4)) | Proves finiteness, nontrivial graded-piece count `≤ L_{n,p}(k)`, and exponent dividing `M_{n,p}(k)` for filtered abelian groups, together with large-prime vanishing `L = 0, M = 1` whenever `p > n + 1` and `2p - 2 > n^2 - k`. |
 
-We prove Hopkins's (1994) and Hovey--Strickland's (1999) conjecture that the exotic $K(n)$-local Picard group $\kappa_{n,p}$ is a finite abelian $p$-group for every prime $p$ and every height $n \ge 1$. Our proof combines the mod-$p$ stabilizer cohomology finiteness theorem of OpenAI (2026) with the algebraic Picard computation and descent method of Barthel--Schlank--Stapleton--Weinstein (2025). We obtain explicit upper bounds on both the descent filtration length and the $p$-exponent of $\kappa_{n,p}$ in terms of the horizontal vanishing line parameters $(r_0, N_0)$. Combined with Barthel--Schlank--Stapleton--Weinstein (2025), this shows that $\mathrm{Pic}(\mathrm{Sp}_{K(n)})$ is a topologically finitely generated profinite abelian group of the form $\mathbb{Z}_p^{\oplus 2} \oplus T_{n,p}$ for $n \ge 2$ (and $\mathbb{Z}_p \oplus T_{1,p}$ for $n = 1$), where $T_{n,p}$ is finite. The same method gives finiteness of the exotic relative Brauer group and all higher exotic Picard--Brauer groups, profinite finite generation of every homotopy group of the $K(n)$-local Picard spectrum, and an explicit uncountable subgroup of finite-type invertible spectra.
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-## Files
+The sole comparison covers `HopkinsExoticPicardTarget.hopkins_exotic_picard_core_engines` (Sections 1.2, 3.1–3.3, 4.1, 5.3, 6.1–6.2, and Appendices A.1–A.2 of the [public `v1.02` TeX](https://github.com/david44hello/paper_hopkins-exotic-picard-conjecture/blob/a03224350ed7d778f29d6ef0a495f62f5858b3a2/hopkins_exotic_picard_v1.02.tex); sole parent `main` `a03224350ed7d778f29d6ef0a495f62f5858b3a2`). Published external chromatic homotopy theory inputs (mod-`p` stabilizer cohomology finiteness, pro-étale Picard descent spectral sequences, Mathew–Stojanoska truncation equivalences, uniform horizontal vanishing lines, algebraic Picard computations, and Gross–Hopkins duality) remain outside it. The [claim map](lean/CLAIM_MAP.tsv) indexes the compared theorem together with its 6 unconditional component declarations in `HopkinsExoticPicard`.
 
-- `hopkins_exotic_picard_v1.02_f1a45774.pdf` — Preprint PDF (`20` pages, `v1.02`)
-- `hopkins_exotic_picard_v1.02.tex` — LaTeX source (`v1.02`)
-- `figs/` — Standalone vector PDF figures (`fig1_phase_diagram.pdf`, `fig2_causal_cone_and_exponents.pdf`)
-
-## Building from Source
-
-```bash
-pdflatex hopkins_exotic_picard_v1.02.tex
-pdflatex hopkins_exotic_picard_v1.02.tex
-pdflatex hopkins_exotic_picard_v1.02.tex
-```
-
-## Rights
-
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
