@@ -1,0 +1,913 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,microtype,needspace}
+\usepackage[noadjust]{cite}
+\usepackage[margin=0.95in]{geometry}
+\raggedbottom
+\emergencystretch=1.5em
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Hopkins's (1994) Exotic Picard Conjecture Is True at All Primes and Heights},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Cont}{Cont}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Thick}{Thick}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\cd}{cd}
+\DeclareMathOperator{\infmap}{inf}
+\DeclareMathOperator{\resmap}{res}
+
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\CAlg}{\mathrm{CAlg}}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\Sh}{\mathrm{Sh}}
+\newcommand{\PSh}{\mathrm{PSh}}
+\newcommand{\hyp}{\mathrm{hyp}}
+\newcommand{\proet}{\mathrm{pro\acute{e}t}}
+\newcommand{\cts}{\mathrm{cts}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\ex}{\mathrm{ex}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\LT}{\mathrm{LT}}
+\newcommand{\ASS}{\mathrm{ASS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakn}{\mathfrak{n}}
+\newcommand{\fpic}{\mathfrak{pic}}
+\newcommand{\fgl}{\mathfrak{gl}}
+
+\title[Hopkins's (1994) Exotic Picard Conjecture Is True]{Hopkins's (1994) Exotic Picard Conjecture Is True at All Primes and Heights}
+\author[Dave Goel]{Dave Goel\\[6pt]\normalfont\footnotesize\NoCaseChange{First version: December 14, 2026. This version: December 14, 2026.}}
+\subjclass[2020]{Primary 55P42, 55Q51, 55T15; Secondary 11S20, 14L05, 18M05}
+\keywords{chromatic homotopy theory, $K(n)$-local Picard group, exotic Picard group, Morava stabilizer group, pro\'etale descent, relative Brauer group, finite-type invertible spectra}
+
+\begin{document}
+
+\begin{abstract}
+We prove Hopkins's (1994) and Hovey--Strickland's (1999) conjecture that the exotic $K(n)$-local Picard group $\kappa_{n,p}$ is a finite abelian $p$-group for every prime $p$ and every height $n \ge 1$. Our proof combines the mod-$p$ stabilizer cohomology finiteness theorem of~\cite{OAI26} with the algebraic Picard computation and descent method of Barthel--Schlank--Stapleton--Weinstein~\cite{BSSW25}. We obtain explicit upper bounds on both the descent filtration length and the $p$-exponent of $\kappa_{n,p}$ in terms of the horizontal vanishing line parameters $(r_0, N_0)$. Combined with~\cite{BSSW25}, this shows that $\Pic(\Sp_{K(n)})$ is a topologically finitely generated profinite abelian group of the form $\ZZ_p^{\oplus 2} \oplus T_{n,p}$ for $n \ge 2$ (and $\ZZ_p \oplus T_{1,p}$ for $n = 1$), where $T_{n,p}$ is finite. The same method gives finiteness of the exotic relative Brauer group and all higher exotic Picard--Brauer groups, profinite finite generation of every homotopy group of the $K(n)$-local Picard spectrum, and an explicit uncountable subgroup of finite-type invertible spectra.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background}\label{subsec:overview}
+
+Fix a prime $p$ and a height $n \ge 1$, and let $\Sp_{K(n)}$ denote the $K(n)$-local stable homotopy category. Hopkins~\cite{Str92} and Hopkins--Mahowald--Sadofsky~\cite{HMS94} defined the $K(n)$-local Picard group $\Pic_{n,p} := \Pic(\Sp_{K(n)})$ as the group of isomorphism classes of invertible $K(n)$-local spectra under the $K(n)$-local smash product. Completed Morava $E$-homology induces a homomorphism
+\[
+\varepsilon \colon \Pic(\Sp_{K(n)}) \longrightarrow \Pic^{\alg}_{n,p},
+\]
+whose kernel $\kappa_{n,p} := \ker(\varepsilon)$ is the \emph{exotic Picard group}: those invertible $K(n)$-local spectra $X$ whose completed Morava $E$-homology $(E_n)_*(X)$ is isomorphic to $(E_n)_*$ as a Morava module.
+
+Hopkins conjectured in the early 1990s that $\Pic(\Sp_{K(n)})$ is a topologically finitely generated profinite abelian group (of $\ZZ_p$-rank $2$ for $n \ge 2$ and $1$ for $n = 1$, up to finite torsion) and that $\kappa_{n,p}$ is a finite $p$-group for all $p$ and $n \ge 1$~\cite{HMS94,HS99,BSSW25}. Via $p$-adic geometry and Drinfeld's symmetric space, Barthel, Schlank, Stapleton, and Weinstein~\cite{BSSW25} showed $\Pic^{\alg}_{n,p} \cong \ZZ_{n,p} \oplus \ZZ_p \oplus (\ZZ/2)^{\oplus e(n,p)}$ for every $n \ge 2$ and every $p$. Yet for $n \ge 3$ and $2p - 2 \le n^2 - 1$, finiteness of $\kappa_{n,p}$ remained open~\cite[\S1.1 and Remark~2.4.2]{BSSW25}, with only bounded-exponent $p$-torsion known. Finiteness of the exotic relative Brauer group $\Br^{\ex}_n$ and of $\kappa_n^{[k]}$ ($k \ge 2$) was likewise open except for $n = 1$~\cite{Mor23} and $p \gg n$.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_phase_diagram.pdf}
+\caption{The exotic $K(n)$-local Picard group in the $(n, p)$-plane. \textbf{(a)}~Prior results: $\kappa_{n,p} = 0$ for $2p - 2 > \max(n^2 - 1, 2n)$~\cite{HMS94,BSSW25}, $\kappa_{1,2} \cong \ZZ/2$~\cite{HMS94}, $\kappa_{2,3} \cong (\ZZ/3)^{\oplus 2}$~\cite{GHMR15}, and $|\kappa_{2,2}| = 2^9$~\cite{BBGHPS26}, together with filtration-length bounds at $n = p - 1$, $p > 3$~\cite{BLLLSZ24}. \textbf{(b)}~Theorems~\ref{thm:picard} and~\ref{thm:brauer}: $\kappa_{n,p}$, $\Br^{\ex}_n$, and $\kappa_n^{[k]}$ are finite abelian $p$-groups for all $(n, p)$, and $\Pic(\Sp_{K(n)}) \cong \ZZ_p^{\oplus 2} \oplus T_{n,p}$ with finite torsion $T_{n,p}$ for $n \ge 2$.}
+\label{fig:phase}
+\end{figure}
+
+Combining~\cite[Corollary~11.4]{OAI26} with the descent method of~\cite[Remark~2.2.10]{BSSW25}, we establish Hopkins's conjecture at every prime $p$ and height $n \ge 1$. The same argument gives the profinite structure of $\Pic(\Sp_{K(n)})$ and $\pi_*\fpic(\Sp_{K(n)})$, finiteness of $\Br^{\ex}_n$ and $\kappa_n^{[k]}$, and an uncountable finite-type subgroup of $\Pic(\Sp_{K(n)})$ (Figure~\ref{fig:phase}, Table~\ref{tab:summary}).
+
+\begin{table}[!tbp]
+\centering
+\caption{Summary of main results across primes $p$ and chromatic heights $n \ge 1$, comparing prior literature with Theorems~\ref{thm:picard}--\ref{thm:pic-spectrum}.}
+\label{tab:summary}
+\renewcommand{\arraystretch}{1.22}
+{\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{6.15cm}@{}}
+\toprule
+\textbf{Invariant} & \textbf{Prior Literature} & \textbf{This Paper} \\
+\midrule
+Exotic Picard group $\kappa_{n,p}$ &
+Known finite for \mbox{$n \le 2$}~\cite{HMS94,GHMR15,BBGHPS26} and vanishing for $2p - 2 > \max(n^2 - 1, 2n)$~\cite{HMS94,BSSW25}; filtration length bounded at $n = p - 1$, $p > 3$~\cite{BLLLSZ24}; finiteness open for $n \ge 3$, $2p - 2 \le n^2 - 1$. &
+Finite abelian $p$-group at \emph{every} $p$ and $n \ge 1$, with explicit filtration-length and $p$-exponent bounds from $(r_0, N_0)$ (Theorems~\ref{thm:picard}(1) and~\ref{thm:brauer}). \\
+\addlinespace
+Full Picard group $\Pic(\Sp_{K(n)})$ &
+$\Pic^{\alg}_{n,p}$ computed for all $n \ge 2$ and $p$~\cite{BSSW25}; topological structure open at $n \ge 3$ for small primes and only partially resolved at $(2,2)$. &
+Topologically finitely generated profinite abelian group $\ZZ_p^{\oplus 2} \oplus T_{n,p}$ ($n \ge 2$) or $\ZZ_p \oplus T_{1,p}$ ($n = 1$) with $T_{n,p}$ finite; canonical splitting $\ZZ/(2p^n - 2) \oplus \kappa_{n,p}$ for odd $p$, $n \ge 2$ (Theorem~\ref{thm:picard}(2)). \\
+\addlinespace
+Exotic Brauer \& higher $\kappa_n^{[k]}$ &
+$\Br^0_1$ bounded at $n = 1$~\cite{Mor23}; large-prime vanishing only; finiteness of $\Br^{\ex}_n$ and $\kappa_n^{[k]}$ ($k \ge 2$) open in general. &
+Every $\kappa_n^{[k]}$ ($k \ge 1$) and $\Br^{\ex}_n \hookrightarrow \kappa_n^{[2]}$ is a finite abelian $p$-group at all $(n, p)$, vanishing for $p > n + 1$ and $2p - 2 > n^2 - k$ (Theorem~\ref{thm:brauer}). \\
+\addlinespace
+Picard spectrum $\pi_t \fpic(\Sp_{K(n)})$ &
+$\pi_*(L_{K(n)} S_p^\wedge)$ finitely generated over $\ZZ_p$~\cite{OAI26}; unit-group $\pi_1$ and $\pi_0 = \Pic$ profinite structure open for general $(n,p)$. &
+Every $\pi_t \fpic(\Sp_{K(n)})$ ($t \ge 0$) is a topologically finitely generated profinite abelian group $\ZZ_p^{\oplus d_t} \oplus T_t$ with $T_t$ finite (Theorem~\ref{thm:pic-spectrum}). \\
+\addlinespace
+Finite-type invertibles $\HH_{n,p}$ &
+Complete $p$-adic digit test at $n = 2$, $p \ge 5$~\cite{HS99,Li21}; general all-height finite-type subgroup open. &
+Universal mod-$p$ trivialization criterion isolating an uncountable finite-type subgroup $\HH_{n,p} \subseteq \Pic(\Sp_{K(n)})$ at all $(n,p)$, exhausting $\Pic(\Sp_{K(1)})$ and containing $\kappa_{n,p}$, $\Sigma^\ZZ S_{K(n)}$, $S_{K(n)}[\det]^{\otimes (p-1)\ZZ_p}$, and at $p = 2$ also $S_{K(n)}[\det]$ and $I_n$ (Theorem~\ref{thm:finite-type}). \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Main results}\label{subsec:statements}
+
+Set $k_0 = \FF_{p^n}$ and $\overline{k}_0 = \overline{\FF}_p$; we reserve $k \ge 1$ for the delooping level. Let $\Gamma_n$ be the height-$n$ Honda formal group law over $\FF_p$, and write $E_n(k_0) = E(k_0, \Gamma_n)$ and $E_n(\overline{k}_0) = E(\overline{k}_0, \Gamma_n)$ for the Lubin--Tate $K(n)$-local $E_\infty$-ring spectra. Their extended Morava stabilizer groups are $\GG_n(k_0) = P_n \rtimes \Gal(k_0/\FF_p)$ and $\GG_n(\overline{k}_0) = P_n \rtimes \Gal(\overline{k}_0/\FF_p)$, where $P_n = \Aut_{k_0}(\Gamma_n) = \Aut_{\overline{k}_0}(\Gamma_n) \cong \OO_D^\times$. As recalled in Section~\ref{subsec:quadrant}, the $K(n)$-local $E_n(k_0)$-Adams spectral sequence admits a uniform horizontal vanishing line: there exist $r_0 \ge 2$ and $N_0 \ge 1$ such that $E_{r_0}^{s,u}(\underline{E}_n(k_0)) = 0$ for all $s \ge N_0$ and $u \in \ZZ$. For $k \ge 1$, put
+\begin{equation}\label{eq:S0-def}
+S_0(k) \;:=\; \max\!\left(N_0,\; k + \frac{3(r_0 - 1)(r_0 - 2)}{2} + 1\right),
+\end{equation}
+and for any nonzero integer $t$ we introduce the exponent
+\begin{equation}\label{eq:ep-def}
+e_p(t) \;:=\; \begin{cases}
+0 & \text{if } p > 2 \text{ and } (p - 1) \nmid t, \\
+1 + v_p(t) & \text{if } p > 2 \text{ and } (p - 1) \mid t, \\
+1 & \text{if } p = 2 \text{ and } 2 \nmid t, \\
+2 + v_2(t) & \text{if } p = 2 \text{ and } 2 \mid t.
+\end{cases}
+\end{equation}
+
+\begin{theorem}[Exotic Picard finiteness and topological structure of Hopkins's Picard group]\label{thm:picard}
+Let $p$ be a prime and $n \ge 1$ an integer.
+\begin{enumerate}
+\item The exotic $K(n)$-local Picard group $\kappa_{n,p} = \ker(\varepsilon \colon \Pic(\Sp_{K(n)}) \to \Pic^{\alg}_{n,p})$ is a finite abelian $p$-group.
+\item As a profinite abelian group, $\Pic(\Sp_{K(n)})$ is topologically finitely generated and decomposes as
+\[
+\Pic(\Sp_{K(n)}) \;\cong\; \begin{cases}
+\ZZ_p \oplus T_{1,p}, & n = 1, \\
+\ZZ_p \oplus \ZZ_p \oplus T_{n,p}, & n \ge 2,
+\end{cases}
+\]
+where $T_{n,p}$ is a finite abelian group. More explicitly:
+\begin{itemize}
+\item when $p$ is odd and $n \ge 2$, the torsion splits canonically as $T_{n,p} \cong \ZZ/(2p^n - 2) \oplus \kappa_{n,p}$, so
+\[
+\Pic(\Sp_{K(n)}) \;\cong\; \ZZ_p \oplus \ZZ_p \oplus \ZZ/(2p^n - 2) \oplus \kappa_{n,p},
+\]
+with a free $\ZZ_p^{\oplus 2}$ summand topologically generated by $\Sigma^{2p^n - 2} S_{K(n)}$ and $S_{K(n)}[\det]^{\otimes (p-1)}$;
+\item when $p = 2$ and $n \ge 3$, $T_{n,2}$ fits in $0 \to \kappa_{n,2} \to T_{n,2} \to \ZZ/(2^n - 1) \oplus (\ZZ/2)^{\oplus 2} \to 0$, with odd torsion $\ZZ/(2^n - 1)$ and $2$-primary torsion of order $4|\kappa_{n,2}|$;
+\item when $p = 2$ and $n = 2$, we have $\kappa_{2,2} \cong (\ZZ/8)^{\oplus 2} \oplus (\ZZ/2)^{\oplus 3}$ of order $2^9$~\cite[Theorem~12.29]{BBGHPS26}, and $T_{2,2}$ fits in $0 \to \kappa_{2,2} \to T_{2,2} \to \ZZ/3 \oplus (\ZZ/2)^{\oplus c} \to 0$ ($c \in \{2, 3\}$), giving $|T_{2,2}| \in \{3 \cdot 2^{11}, 3 \cdot 2^{12}\}$;
+\item when $n = 1$, $\Pic(\Sp_{K(1)}) \cong \ZZ_p \oplus \ZZ/(2p - 2)$ for $p > 2$ and $\ZZ_2 \oplus \ZZ/2 \oplus \ZZ/4$ for $p = 2$~\cite{HMS94}.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+For each integer $k \ge 1$, let $\underline{\mathcal{G}}^{[k]}(E_n(\FF_{p^n})) := (B^k\fgl_1(\underline{E}_n(\FF_{p^n})))^{\hyp}$ denote the hypercomplete pro\'etale sheaf of $k$-connective spectra on $B\GG_n(\FF_{p^n})_{\proet}$ attached to the $k$-fold delooping $B^k\fgl_1(R) := \Sigma^k\fgl_1(R)$ of the unit spectrum of $\underline{E}_n(\FF_{p^n})$ (Section~\ref{subsec:sheaves}), and define the $k$-th exotic $K(n)$-local Picard--Brauer group via the Postnikov descent filtration
+\[
+\kappa_n^{[k]} \;:=\; F^{k+1}\pi_0\Gamma\!\left(B\GG_n(\FF_{p^n})_{\proet},\, \underline{\mathcal{G}}^{[k]}(E_n(\FF_{p^n}))\right).
+\]
+By Proposition~\ref{prop:kappa-id}, $\kappa_n^{[1]} \cong \kappa_{n,p}$, while for $k = 2$ the exotic relative $K(n)$-local Brauer group $\Br^{\ex}_n := \Br^0_n \cap F^3\pi_0\Gamma(B\GG_n(\FF_{p^n})_{\proet}, B\underline{\fpic}(E_n(\FF_{p^n})))$ embeds into $\kappa_n^{[2]}$, where $\Br^0_n := \ker(\Br(\Sp_{K(n)}) \to \Br(E_n(\FF_{p^n}))^{\GG_n(\FF_{p^n})})$ is the relative $K(n)$-local Brauer group of~\cite[\S5.1]{Mor23}.
+
+\begin{theorem}[Universal finiteness of exotic relative Brauer and higher $k$-Picard--Brauer groups]\label{thm:brauer}
+For every prime $p$, every height $n \ge 1$, and every integer $k \ge 1$:
+\begin{enumerate}
+\item The group $\kappa_n^{[k]}$ is a finite abelian $p$-group.
+\item Its Postnikov descent filtration satisfies $F^{S_0(k)}\kappa_n^{[k]} = 0$, with at most
+\[
+L_{n,p}(k) \;:=\; \begin{cases}
+\left\lfloor \dfrac{S_0(k) - k - 1}{2(p - 1)} \right\rfloor & \text{if } p > 2, \\[8pt]
+\left\lfloor \dfrac{S_0(k) - k - 1}{2} \right\rfloor & \text{if } p = 2
+\end{cases}
+\]
+nonzero graded pieces, and its exponent divides
+\[
+M_{n,p}(k) \;:=\; \prod_{\substack{1 \le t < (S_0(k) - k)/2 \\ (p - 1) \mid t \text{ if } p > 2}} p^{e_p(t)}.
+\]
+\item In particular ($k = 2$), the exotic relative $K(n)$-local Brauer group $\Br^{\ex}_n \hookrightarrow \kappa_n^{[2]}$ is a finite abelian $p$-group at every prime $p$ and every height $n \ge 1$.
+\item Whenever $p > n + 1$ and $2p - 2 > n^2 - k$, we have $\kappa_n^{[k]} = 0$. In particular, whenever $p > n + 1$ (which holds automatically for $n \ge 3$ under either inequality below), $\kappa_{n,p} = 0$ for $2p - 2 > n^2 - 1$ and $\Br^{\ex}_n = 0$ for $2p - 2 > n^2 - 2$---equivalently, $\kappa_{n,p} = 0$ whenever $2p - 2 > \max(n^2 - 1, 2n)$ (recovering~\cite[Proposition~2.2.7]{BSSW25}) and $\Br^{\ex}_n = 0$ whenever $2p - 2 > \max(n^2 - 2, 2n)$.
+\end{enumerate}
+\end{theorem}
+
+Write $A_n = (E_n(\overline{\FF}_p))_0 = W(\overline{\FF}_p)[[u_1, \dots, u_{n-1}]]$ with maximal ideal $\overline{\frakm} = (p, u_1, \dots, u_{n-1})$, units $A_n^*$, and principal units $A_n^{**} = 1 + \overline{\frakm}$. Let $\Pic^0(\Sp_{K(n)}) \subseteq \Pic(\Sp_{K(n)})$ be the even Picard subgroup, and consider mod-$p$ reduction
+\[
+r_p \colon \Pic^0(\Sp_{K(n)}) \xrightarrow{\;\varepsilon^0\;} H^1_{\cts}(\GG_n(\overline{\FF}_p), A_n^*) \longrightarrow H^1_{\cts}(\GG_n(\overline{\FF}_p), (A_n/pA_n)^*).
+\]
+
+\begin{theorem}[Finite-type subgroup of $\Pic(\Sp_{K(n)})$ at all primes and heights]\label{thm:finite-type}
+For every prime $p$ and every height $n \ge 1$:
+\begin{enumerate}
+\item If $X \in \Pic(\Sp_{K(n)})$ admits an integer $d \in \ZZ$ with $\Sigma^{-d} X \in \Pic^0(\Sp_{K(n)})$ and $r_p(\Sigma^{-d} X) = 0$ in $H^1_{\cts}(\GG_n(\overline{\FF}_p), (A_n/pA_n)^*)$, then $X$ is of finite type: $\pi_t(L_{K(n)}(X \otimes F))$ is a finitely generated $\ZZ_p$-module for every finite $p$-local spectrum $F$ and every $t \in \ZZ$.
+\item Define the subgroup
+\[
+\HH_{n,p} \;:=\; \varepsilon^{-1}\!\left(\ZZ \cdot \varepsilon(\Sigma S_{K(n)}) \;+\; \det^*_{\LT}\bigl(H^1_{\cts}(\GG_1(\overline{\FF}_p), A_1^{**})\bigr)\right) \;\subseteq\; \Pic(\Sp_{K(n)}),
+\]
+where $\det^*_{\LT} \colon H^1_{\cts}(\GG_1(\overline{\FF}_p), A_1^{**}) \to H^1_{\cts}(\GG_n(\overline{\FF}_p), A_n^{**}) \hookrightarrow \Pic^{\alg}_{n,p}$ is the Lubin--Tate determinant pullback~\cite[Theorem~3.7.1, \S4.3, and (5.5.3)--(5.5.4)]{BSSW25} (with $\det^*_{\LT} = \id$ for $n = 1$). Every $X \in \HH_{n,p}$ satisfies~(1) and is therefore of finite type. In particular:
+\begin{itemize}
+\item for $n = 1$ and every prime $p$, $\HH_{1,p} = \Pic(\Sp_{K(1)})$: every invertible $K(1)$-local spectrum is of finite type;
+\item for every odd prime $p > 2$ and every $n \ge 2$, $\HH_{n,p} = \langle \Sigma S_{K(n)}, S_{K(n)}[\det]^{\otimes (p-1)\beta}\;(\beta \in \ZZ_p), \kappa_{n,p} \rangle$, isomorphic as an abstract abelian group to $\ZZ \oplus \ZZ_p \oplus \kappa_{n,p}$;
+\item for $p = 2$ and every $n \ge 2$, $\HH_{n,2}$ contains every integer suspension $\Sigma^m S_{K(n)}$, every $2$-adic determinant sphere $S_{K(n)}[\det]^{\otimes \beta}$ ($\beta \in \ZZ_2$, including $S_{K(n)}[\det]$), the Gross--Hopkins dual $I_n$, every topological lift in $\Pic(\Sp_{K(n)})$ of the algebraic $2$-torsion subgroup $\det^*_{\LT}(H^1_{\cts}(\GG_1(\overline{\FF}_p), A_1^{**})[2]) \cong (\ZZ/2)^{\oplus 2}$ (so for every $n \ge 3$, $\HH_{n,2}$ contains topological lifts of all three nonzero Carmeli--Schlank--Yanovski algebraic $2$-torsion classes~\cite[Proposition~2.8.1]{BSSW25} and hence the entire $2$-primary torsion subgroup of $\Pic(\Sp_{K(n)})$, while at $n = 2$ it contains topological lifts of the two independent algebraic order-two classes in $\im(\varepsilon)$~\cite[\S1.1, Theorem~2.4.3, Remark~2.8.2, and (5.5.4)]{BSSW25} without asserting that those lifts have order $2$), and every exotic Picard element $X \in \kappa_{n,2}$.
+\end{itemize}
+\item Every object in the thick subcategory $\Thick(\HH_{n,p} \otimes \Sp_{(p)}^\omega) \subset \Sp_{K(n)}$ is of finite type.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Integral profinite stabilizer cohomology and $\FF_{p^n} \leftrightarrow \overline{\FF}_p$ comparison]\label{thm:cohom}
+For every prime $p$, every height $n \ge 1$, every $a \ge 0$, and every $t \in \ZZ$:
+\begin{enumerate}
+\item Both $H^a_{\cts}(\GG_n(\FF_{p^n}); \pi_{2t} E_n(\FF_{p^n}))$ and $H^a_{\cts}(P_n; \pi_{2t} E_n(\FF_{p^n}))$ are finitely generated $\ZZ_p$-modules (compact Hausdorff under the profinite topology).
+\item When $t \ne 0$, both groups are finite abelian $p$-groups killed by $p^{e_p(t)}$, and both vanish if $p > 2$ and $(p - 1) \nmid t$.
+\item Inflation along $\GG_n(\overline{\FF}_p) \twoheadrightarrow \GG_n(\FF_{p^n})$ induces canonical isomorphisms
+\begin{align*}
+H^a_{\cts}\bigl(\GG_n(\FF_{p^n}); \pi_{2t} E_n(\FF_{p^n})\bigr) &\xrightarrow{\;\sim\;} H^a_{\cts}\bigl(\GG_n(\overline{\FF}_p); \pi_{2t} E_n(\overline{\FF}_p)\bigr), \\
+H^a_{\cts}\bigl(\GG_n(\FF_{p^n}); E_n(\FF_{p^n})_0^\times\bigr) &\xrightarrow{\;\sim\;} H^a_{\cts}\bigl(\GG_n(\overline{\FF}_p); E_n(\overline{\FF}_p)_0^\times\bigr).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Homotopy groups of $\fpic(\Sp_{K(n)})$]\label{thm:pic-spectrum}
+For any prime $p$, height $n \ge 1$, and $t \ge 0$, the group $\pi_t(\fpic(\Sp_{K(n)}))$ is a topologically finitely generated profinite abelian group $\ZZ_p^{\oplus d_t} \oplus T_t$ with $T_t$ finite:
+\begin{enumerate}
+\item for $t = 0$, $\pi_0 \fpic(\Sp_{K(n)}) = \Pic(\Sp_{K(n)})$ has $d_0 = 2$ if $n \ge 2$ and $d_0 = 1$ if $n = 1$;
+\item for $t = 1$, $\pi_1 \fpic(\Sp_{K(n)}) \cong \pi_0(L_{K(n)} S_p^\wedge)^\times$ has $d_1 = \rank_{\ZZ_p}\pi_0(L_{K(n)} S_p^\wedge) < \infty$;
+\item for $t \ge 2$, $\pi_t \fpic(\Sp_{K(n)}) \cong \pi_{t-1}(L_{K(n)} S_p^\wedge)$ is a finitely generated $\ZZ_p$-module.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Earlier work}\label{subsec:prior}
+
+At height $1$, $\Pic(\Sp_{K(1)})$ was determined for all primes in~\cite{HMS94}, where it was also shown that $\kappa_{n,p} = 0$ for large $p$; the best vanishing bound $2p - 2 > \max(n^2 - 1, 2n)$ appears in~\cite[Proposition~2.2.7]{BSSW25}. At height $2$, we have $\kappa_{2,3} \cong (\ZZ/3)^{\oplus 2}$ by~\cite{GHMR15} and $\kappa_{2,2} \cong (\ZZ/8)^{\oplus 2} \oplus (\ZZ/2)^{\oplus 3}$ by~\cite{BBGHPS26}. For $n = p - 1$ and $p > 3$, filtration-length bounds on $\kappa_{p-1,p}$ were obtained in~\cite{BLLLSZ24} using Farrell--Tate cohomology. Barthel--Schlank--Stapleton--Weinstein~\cite{BSSW25} computed $\Pic^{\alg}_{n,p}$ for all $n$ and $p$ and showed in~\cite[Remark~2.2.10]{BSSW25} that $\kappa_{n,p}$ is an abelian pro-$p$ group of bounded $p$-exponent admitting a finite descent filtration. Sections~\ref{sec:cohom}--\ref{sec:vanishing} combine~\cite[Corollary~11.4]{OAI26} with a uniform horizontal vanishing line to establish $E_2$-finiteness and hence finiteness of $\kappa_{n,p}$.
+
+The comparison between Picard and Adams spectral sequences via $\tau_{[a, 2a-1]}\fgl_1(R) \simeq \tau_{[a, 2a-1]} R$ is due to Mathew--Stojanoska~\cite{MS16} for finite Galois extensions and was extended to the profinite Galois extension $L_{K(n)} S^0 \to E_n(\FF_{p^n})$ by Mor~\cite{Mor23} (see also~\cite{LZ25}). Mor constructed the pro\'etale Picard and relative Brauer sheaves on $B\GG_n(\FF_{p^n})_{\proet}$, proved a comparison theorem~\cite[Theorem~A.IV(i)--(ii)]{Mor23} in the range $2 \le r \le t - 1$ with $d_t(x) = d_t^{\ASS}(x) + x^2$, and bounded $\Br^0_1$. In Section~\ref{subsec:causal} we give a simple truncation comparison that works for all $k \ge 1$. Note that $\Br^{\ex}_n \subseteq \Br^0_n$ is much smaller than $\Br(E_n)$ and distinct from $H^2_{\cts}(\GG_n(\FF_{p^n}); E_n(\FF_{p^n})_0^\times)$, since $\Br(E_n)$ contains an infinite subgroup $\Br'(E_n)$ (for $p > 2$) by~\cite[Theorem~1.0.11]{HL17} (see~\cite[Theorem~5.5]{Mor23}).
+
+Although $\pi_*(L_{K(n)} S_p^\wedge)$ is finitely generated over $\ZZ_p$ in every degree~\cite[Theorem~1.1]{OAI26}, general invertible $K(n)$-local spectra can fail to have finite type. When $n = 2$ and $p \ge 5$, Hovey--Strickland~\cite[Theorem~15.1]{HS99} proved that finite-type invertibles have Haar measure zero in $\ZZ_{2,p}$, and Li~\cite[Theorem~4.22]{Li21} gave a $p$-adic digit test (cf.~\cite[Lemma~12.2]{OAI26}). Applying~\cite[\S12]{OAI26} to $X/p$ produces the subgroup $\HH_{n,p}$ of Theorem~\ref{thm:finite-type} without crossing the non-finite-type boundary in $\ZZ_{n,p}/\ZZ$.
+
+\subsection{Outline}\label{subsec:org}
+
+Section~\ref{sec:notation} fixes notation for $E_n$ and the stabilizer groups over $\FF_{p^n}$ and $\overline{\FF}_p$. Section~\ref{sec:cohom} proves Theorem~\ref{thm:cohom} (integral $\ZZ_p$-finite generation, central annihilators, and the $\FF_{p^n} \leftrightarrow \overline{\FF}_p$ comparison). Section~\ref{sec:sheaves} sets up the sheaves $\underline{\mathcal{G}}^{[k]}(E)$ and proves Theorem~\ref{thm:causal}. Section~\ref{sec:vanishing} deduces quadrant vanishing and Theorem~\ref{thm:ML}, proving Theorems~\ref{thm:brauer} and~\ref{thm:picard}(1). Section~\ref{sec:structure} proves Theorems~\ref{thm:picard}(2) and~\ref{thm:pic-spectrum}, Section~\ref{sec:finite-type} proves Theorem~\ref{thm:finite-type}, and Section~\ref{sec:discussion} records open problems. Appendix~\ref{app:details} gives the cochain-homotopy check and the proof of Lemma~\ref{lem:units}.
+
+\section{Notation and Preliminaries}\label{sec:notation}
+
+Fix a prime $p$ and height $n \ge 1$, and set $k_0 = \FF_{p^n}$, $\overline{k}_0 = \overline{\FF}_p$, with $\Gamma_n$ the height-$n$ Honda formal group law over $\FF_p$. The endomorphism ring $\OO_D$ of $\Gamma_n$ is the maximal order in the division algebra $D/\QQ_p$ of Hasse invariant $1/n$, and all endomorphisms of $\Gamma_n$ are already defined over $k_0$. Hence the Morava stabilizer group
+\[
+P_n = \Aut_{k_0}(\Gamma_n) = \Aut_{\overline{k}_0}(\Gamma_n) \cong \OO_D^\times
+\]
+is unchanged upon base change from $k_0$ to $\overline{k}_0$, and the extended stabilizer groups
+\[
+\GG_n(k_0) = P_n \rtimes \Gal(k_0/\FF_p), \qquad \GG_n(\overline{k}_0) = P_n \rtimes \Gal(\overline{k}_0/\FF_p)
+\]
+fit into a short exact sequence of profinite groups
+\begin{equation}\label{eq:galois-ses}
+1 \longrightarrow \Gamma_{k_0} \longrightarrow \GG_n(\overline{k}_0) \longrightarrow \GG_n(k_0) \longrightarrow 1, \qquad \Gamma_{k_0} = \Gal(\overline{k}_0/k_0) \cong \widehat{\ZZ} = \overline{\langle \varphi \rangle},
+\end{equation}
+where $\varphi = \Frob_{p^n}$ denotes the $p^n$-th power Frobenius. Notice that $\GG_n(k_0)$ is a compact $p$-adic analytic group of dimension $n^2$ containing $P_n$ as an open normal subgroup of index $n$.
+
+Write $E_n(k_0) := E(k_0, \Gamma_n)$ and $E_n(\overline{k}_0) := E(\overline{k}_0, \Gamma_n)$ for the Lubin--Tate $K(n)$-local $E_\infty$-ring spectra. Their homotopy rings are
+\[
+\pi_* E_n(k_0) \;=\; R[u^{\pm 1}], \qquad \pi_* E_n(\overline{k}_0) \;=\; \overline{R}[u^{\pm 1}], \qquad |u| = -2,
+\]
+where $R := W(k_0)[[u_1, \dots, u_{n-1}]]$ and $\overline{R} := W(\overline{k}_0)[[u_1, \dots, u_{n-1}]]$ have maximal ideals $\frakm := (p, u_1, \dots, u_{n-1})$ and $\overline{\frakm} := (p, u_1, \dots, u_{n-1})$. Because $\Gamma_n$, $u_1, \dots, u_{n-1}$, and $u$ are defined over $W(k_0)$, the subgroup $\Gamma_{k_0} \trianglelefteq \GG_n(\overline{k}_0)$ acts by Witt-vector Frobenius on $W(\overline{k}_0)$ and fixes $u_1, \dots, u_{n-1}$ and $u$. We equip $R$ and $\pi_{2t} E_n(k_0) = R \cdot u^{-t}$ with the compact $\frakm$-adic topology, and $\overline{R}$ and $\pi_{2t} E_n(\overline{k}_0) = \overline{R} \cdot u^{-t}$ with the inverse-limit topology $\overline{R} = \varprojlim_{m \ge 1} \overline{R}/\overline{\frakm}^m$.
+
+Given a profinite group $G$ and topological $G$-module $M$, $C^\bullet_{\cts}(G; M)$ is the standard inhomogeneous continuous cochain complex with $C^a_{\cts}(G; M) = \Map_{\cts}(G^a, M)$ and cohomology $H^a_{\cts}(G; M) := H^a(C^\bullet_{\cts}(G; M))$.
+
+\section{Integral Profinite Cohomology Finiteness, Central Annihilators, and the Galois Bridge}\label{sec:cohom}
+
+In this section we prove Theorem~\ref{thm:cohom}.
+
+\subsection{Proof of Theorem~\ref{thm:cohom}(1)}\label{subsec:cohom-fg}
+
+Let $G$ be $\GG_n(k_0)$ or $P_n$, fix $t \in \ZZ$, and write $M := \pi_{2t} E_n(k_0) = R \cdot u^{-t}$ with the $\frakm$-adic topology. For $r \ge 1$, let $M_r := M / p^r M$ carry the quotient topology.
+
+Topologically, $R = W(k_0)[[u_1, \dots, u_{n-1}]] \cong \prod_{I \in \ZZ_{\ge 0}^{n-1}} W(k_0)$ is a countable product of copies of $W(k_0)$, and $M_r \cong \prod_I (W(k_0)/p^r W(k_0))$ carries the product of the discrete topologies on the finite rings $W(k_0)/p^r W(k_0)$. Picking any set-theoretic section $W(k_0)/p^r W(k_0) \to W(k_0)/p^{r+1} W(k_0)$ (for instance, the Teichm\"uller lift) and taking its product over $I$ yields a continuous section $s_r \colon M_r \to M_{r+1}$ of the projection $\pi_r \colon M_{r+1} \to M_r$. The product of Teichm\"uller lifts $W(k_0)/pW(k_0) \to W(k_0)$ likewise gives a continuous section $M_1 \to M$ of $M \to M_1$. Since $W(k_0)$ is $p$-torsion-free, multiplication by $p^r$ on $M_1 \to M_{r+1}$ and by $p$ on $M \to M$ identify them homeomorphically with $\ker(\pi_r)$ and $\ker(M \to M_1)$.
+
+Composing continuous cochains $f \colon G^a \to M_r$ with $s_r$ lifts them continuously to $M_{r+1}$ (as in~\cite[Lemma~2.2]{OAI26}), so for every $r \ge 1$ we have exact sequences of continuous cochain complexes
+\begin{align}
+0 \longrightarrow C^\bullet_{\cts}(G; M_1) \xrightarrow{\;\cdot p^r\;} C^\bullet_{\cts}(G; M_{r+1}) \xrightarrow{\;\pi_r\;} C^\bullet_{\cts}(G; M_r) \longrightarrow 0, \label{eq:cochain-pr} \\
+0 \longrightarrow C^\bullet_{\cts}(G; M) \xrightarrow{\;\cdot p\;} C^\bullet_{\cts}(G; M) \longrightarrow C^\bullet_{\cts}(G; M_1) \longrightarrow 0. \label{eq:cochain-p}
+\end{align}
+Because $M \cong \varprojlim_r M_r$ topologically, the universal property of inverse limits also gives an isomorphism of cochain complexes
+\begin{equation}\label{eq:cochain-lim}
+C^\bullet_{\cts}(G; M) \xrightarrow{\;\sim\;} \varprojlim_{r \ge 1} C^\bullet_{\cts}(G; M_r)
+\end{equation}
+whose transition maps $\pi_{r,*}$ are surjective in every degree $a \ge 0$.
+
+Since $E_n(k_0)$ is even-periodic and $p$ is a non-zerodivisor on $\pi_* E_n(k_0)$, we have $M_1 = M/pM \cong \pi_{2t}(E_n(k_0)/p)$ as topological $G$-modules. By~\cite[Corollary~11.4]{OAI26} (applied over $k_0 = \FF_{p^n}$ to both $P_n$ and $\GG_n(k_0)$ for every $a \ge 0$ and $t \in \ZZ$, including $p \mid n$), $H^a_{\cts}(G; M_1)$ is finite for all $a \ge 0$. Inducting on $r$ via the long exact sequence of~\eqref{eq:cochain-pr}, every $H^a_{\cts}(G; M_r)$ is a finite abelian $p$-group killed by $p^r$.
+
+Because the transition maps in~\eqref{eq:cochain-lim} are degreewise surjective, the Milnor $\varprojlim^1$ exact sequence~\cite[Theorem~3.5.8]{Wei94} gives, for every $a \ge 0$ (with $H^{-1} = 0$),
+\[
+0 \longrightarrow \varprojlim_{r \ge 1}^1 H^{a-1}_{\cts}(G; M_r) \longrightarrow H^a_{\cts}(G; M) \longrightarrow \varprojlim_{r \ge 1} H^a_{\cts}(G; M_r) \longrightarrow 0.
+\]
+Each $H^{a-1}_{\cts}(G; M_r)$ is finite, so the inverse system $\{H^{a-1}_{\cts}(G; M_r)\}_{r \ge 1}$ is Mittag--Leffler and its $\varprojlim^1$ vanishes. Thus
+\begin{equation}\label{eq:cohom-profinite}
+H^a_{\cts}(G; M) \xrightarrow{\;\sim\;} \varprojlim_{r \ge 1} H^a_{\cts}(G; M_r)
+\end{equation}
+is a profinite abelian $p$-group (hence a compact Hausdorff $\ZZ_p$-module), with open neighborhoods of $0$ given by $U_r := \ker(H^a_{\cts}(G; M) \to H^a_{\cts}(G; M_r))$.
+
+Write $H := H^a_{\cts}(G; M)$. By the long exact sequence of~\eqref{eq:cochain-p}, $H/pH$ embeds in $H^a_{\cts}(G; M_1)$ and is therefore finite, say of $\FF_p$-dimension $d$. Lift a basis of $H/pH$ to elements $x_1, \dots, x_d \in H$, and let $\Phi \colon \ZZ_p^{\oplus d} \to H$ be the continuous $\ZZ_p$-linear map sending the $j$-th generator to $x_j$. Its image $I := \Phi(\ZZ_p^{\oplus d})$ is compact (so closed in $H$) and satisfies $I + pH = H$. Inductively, $I + p^r H = H$ for all $r \ge 1$. Since $p^r$ kills $H^a_{\cts}(G; M_r)$, we have $p^r H \subseteq U_r$, hence $I + U_r = H$ for all $r$. Thus $I$ is both closed and dense in $H$, so $I = H$ and $H^a_{\cts}(G; M)$ is finitely generated over $\ZZ_p$.
+
+\subsection{Proof of Theorem~\ref{thm:cohom}(2)}\label{subsec:center-kills}
+
+Every $z \in \ZZ_p^\times \subset P_n \subset \GG_n(k_0)$ is central in $\OO_D^\times = P_n$ and fixed by $\Gal(k_0/\FF_p)$, hence lies in $Z(G)$ for $G \in \{P_n, \GG_n(k_0)\}$.
+
+Over the $p$-complete ring $R = W(k_0)[[u_1, \dots, u_{n-1}]]$, the universal deformation $\Gamma$ of $\Gamma_n$ is a $\ZZ_p$-module, so $z \in \ZZ_p^\times$ gives an automorphism $[z]_\Gamma$ of $\Gamma$ over $R$ reducing to $[z]_{\Gamma_n} \in P_n$ modulo $\frakm$. By universality of $(R, \Gamma)$, the pullback of $\Gamma$ along $[z]_{\Gamma_n}$ is isomorphic to $\Gamma$ over $R$ via $[z]_\Gamma$. Thus $z$ acts trivially on $R = (E_n(k_0))_0$ and by multiplication by $z$ on the invariant cotangent space $\omega_\Gamma = \pi_{-2}(E_n(k_0)) = R \cdot u$, hence by the scalar $z^{-t} \in \ZZ_p^\times$ on $M = \pi_{2t} E_n(k_0) = R \cdot u^{-t}$.
+
+For any $z \in Z(G)$ and topological $G$-module $M$, put $h^{-1} := 0$ and define $h^a \colon C^{a+1}_{\cts}(G; M) \to C^a_{\cts}(G; M)$ ($a \ge 0$) by
+\begin{equation}\label{eq:cochain-homotopy}
+(h^a f)(g_1, \dots, g_a) \;:=\; \sum_{i=0}^{a} (-1)^i f(g_1, \dots, g_i, z, g_{i+1}, \dots, g_a).
+\end{equation}
+Since $z$ is fixed, $h^a(f)$ is continuous when $f$ is. By the calculation in Appendix~\ref{app:cochain}, $(d^{a-1} h^{a-1} + h^a d^a)(f) = z \cdot f - f$ in every degree $a \ge 0$, so $z - 1$ acts nullhomotopically on $C^\bullet_{\cts}(G; M)$ and $(z^{-t} - 1) \cdot H^a_{\cts}(G; M) = 0$ for all $z \in \ZZ_p^\times$.
+
+Suppose $t \ne 0$. If $p > 2$ and $(p - 1) \nmid t$, pick a root of unity $z \in \mu_{p-1} \subset \ZZ_p^\times$ of order $p - 1$; then $z^{-t} - 1 \in \ZZ_p^\times$, so $H^a_{\cts}(G; M) = 0$. If $p > 2$ and $(p - 1) \mid t$, take $z = 1 + p$; by the $p$-adic Lifting-the-Exponent Lemma, $v_p((1 + p)^{-t} - 1) = v_p((1 + p)^{|t|} - 1) = 1 + v_p(t)$, so $p^{1 + v_p(t)}$ kills $H^a_{\cts}(G; M)$. At $p = 2$, taking $z = -1$ for odd $t$ gives $z^{-t} - 1 = -2$, while taking $z = 5$ for even $t$ gives $v_2(5^{-t} - 1) = v_2(5^{|t|} - 1) = v_2(5^2 - 1) + v_2(|t|/2) = 2 + v_2(t)$, so $p^{e_p(t)}$ kills $H^a_{\cts}(G; M)$ in every case. Being finitely generated over $\ZZ_p$ by Part~(1), $H^a_{\cts}(G; M)$ is therefore a finite abelian $p$-group. Note that $v_p(z^{-t} - 1) \ge e_p(t)$ for every $z \in \ZZ_p^\times$, so no central unit in $\ZZ_p^\times \subset Z(G)$ yields a smaller exponent.
+
+\subsection{Proof of Theorem~\ref{thm:cohom}(3)}\label{subsec:galois-bridge}
+
+Recall~\eqref{eq:galois-ses}, with kernel $\Gamma_{k_0} = \Gal(\overline{k}_0/k_0) \cong \widehat{\ZZ} = \overline{\langle \varphi \rangle}$.
+
+Since $\GG_n(k_0)$ is a compact $p$-adic analytic group, Lazard's theorem~\cite[Chap.~V]{Laz65} provides an open normal uniform pro-$p$ subgroup $U \trianglelefteq \GG_n(k_0)$ of finite index, which is a Poincar\'e duality group of dimension $n^2$ with finite $H^j_{\cts}(U; \FF_p)$ for all $j \ge 0$. Filtering any finite discrete $\GG_n(k_0)$-module $F$ by simple $\FF_p$- and prime-to-$p$ factors shows $H^j_{\cts}(U; F)$ is finite for all $j \ge 0$ (if $p \nmid |F|$, $H^j_{\cts}(U; F) = 0$ for $j \ge 1$ and $F^U$ is finite). By the Lyndon--Hochschild--Serre spectral sequence for $\GG_n(k_0)/U$, $H^j_{\cts}(\GG_n(k_0); F)$ is finite for every $j \ge 0$.
+
+For $M = \pi_{2t} E_n(k_0)$ and $\overline{M} = \pi_{2t} E_n(\overline{k}_0)$, set $M_{(m)} = M/\frakm^m M$ and $\overline{M}_{(m)} = \overline{M}/\overline{\frakm}^m \overline{M}$ ($m \ge 1$). The $\GG_n(\overline{k}_0)$-action on discrete $\overline{M}_{(m)}$ is continuous, because any element of $\overline{M}_{(m)}$ is a polynomial of degree $< m$ in $u_1, \dots, u_{n-1}$ over $W_m(\overline{k}_0)$ and is therefore fixed by $\Gal(\overline{k}_0/\FF_{q'})$ for some finite $\FF_{q'}/k_0$ together with an open congruence subgroup of $P_n$. For $j \ge 0$, the quotient $\overline{\frakm}^j \overline{M} / \overline{\frakm}^{j+1} \overline{M}$ is isomorphic as a discrete $\Gamma_{k_0}$-module to $\overline{k}_0^{\oplus \binom{j+n-1}{n-1}}$ with Frobenius action $x \mapsto x^{p^n}$. By Artin--Schreier theory over $\overline{k}_0$ and $\cd(\widehat{\ZZ}) = 1$, we have $H^0_{\cts}(\Gamma_{k_0}; \overline{k}_0) = k_0$ and $H^q_{\cts}(\Gamma_{k_0}; \overline{k}_0) = 0$ for $q \ge 1$. Induction on $m$ gives
+\[
+H^q_{\cts}(\Gamma_{k_0}; \overline{M}_{(m)}) = 0 \quad (\forall q \ge 1), \qquad H^0_{\cts}(\Gamma_{k_0}; \overline{M}_{(m)}) = M_{(m)} \qquad (\forall m \ge 1).
+\]
+The discrete Lyndon--Hochschild--Serre spectral sequence~\cite[I~\S2.6(b)]{Ser97} therefore collapses to $b = 0$ at each $m \ge 1$, giving compatible isomorphisms
+\begin{equation}\label{eq:inf-m}
+\infmap_m^a \colon H^a_{\cts}\bigl(\GG_n(k_0); M_{(m)}\bigr) \xrightarrow{\;\sim\;} H^a_{\cts}\bigl(\GG_n(\overline{k}_0); \overline{M}_{(m)}\bigr) \qquad (\forall a \ge 0,\; \forall m \ge 1).
+\end{equation}
+
+In the inverse limits $M = \varprojlim_m M_{(m)}$ and $\overline{M} = \varprojlim_m \overline{M}_{(m)}$, every transition map between discrete quotients has a continuous set-theoretic section, so the transition maps on continuous cochains are surjective in every degree. Comparing the Milnor $\varprojlim^1$ sequences yields
+\[
+\begin{array}{ccccccccc}
+0 & \to & \varprojlim_m^1 H^{a-1}_{\cts}(\GG_n(k_0); M_{(m)}) & \to & H^a_{\cts}(\GG_n(k_0); M) & \to & \varprojlim_m H^a_{\cts}(\GG_n(k_0); M_{(m)}) & \to & 0 \\[3pt]
+ & & \downarrow\,\scriptstyle{\varprojlim^1 \infmap_m^{a-1}} & & \downarrow\,\scriptstyle{\infmap^a} & & \downarrow\,\scriptstyle{\varprojlim \infmap_m^a} & & \\[3pt]
+0 & \to & \varprojlim_m^1 H^{a-1}_{\cts}(\GG_n(\overline{k}_0); \overline{M}_{(m)}) & \to & H^a_{\cts}(\GG_n(\overline{k}_0); \overline{M}) & \to & \varprojlim_m H^a_{\cts}(\GG_n(\overline{k}_0); \overline{M}_{(m)}) & \to & 0.
+\end{array}
+\]
+Because each $H^{a-1}_{\cts}(\GG_n(k_0); M_{(m)})$ is finite, \eqref{eq:inf-m} shows that both $\varprojlim^1$ groups vanish by Mittag--Leffler and the right vertical arrow is an isomorphism, so $\infmap^a$ is an isomorphism for all $a \ge 0$.
+
+For the unit groups $E_n(k_0)_0^\times$ and $E_n(\overline{k}_0)_0^\times$, put $U_m(k_0) = R^\times/(1 + \frakm^m)$ and $U_m(\overline{k}_0) = \overline{R}^\times/(1 + \overline{\frakm}^m)$ ($m \ge 1$), so $R^\times \cong \varprojlim_m U_m(k_0)$ and $\overline{R}^\times \cong \varprojlim_m U_m(\overline{k}_0)$. When $m = 1$, $U_1(\overline{k}_0) = \overline{k}_0^\times$ with $\varphi(x) = x^{p^n}$, so surjectivity of $x \mapsto x^{p^n - 1}$ gives $H^0_{\cts}(\Gamma_{k_0}; \overline{k}_0^\times) = k_0^\times$ and $H^q_{\cts}(\Gamma_{k_0}; \overline{k}_0^\times) = 0$ for $q \ge 1$. For $j \ge 1$, the kernel of $U_{j+1}(\overline{k}_0) \twoheadrightarrow U_j(\overline{k}_0)$ is $(1 + \overline{\frakm}^j)/(1 + \overline{\frakm}^{j+1}) \cong \overline{\frakm}^j/\overline{\frakm}^{j+1} \cong \overline{k}_0^{\oplus \binom{j+n-1}{n-1}}$, which has trivial higher $\Gamma_{k_0}$-cohomology and invariants $(1 + \frakm^j)/(1 + \frakm^{j+1})$. Inductively, $H^q_{\cts}(\Gamma_{k_0}; U_m(\overline{k}_0)) = 0$ ($q \ge 1$) and $H^0_{\cts}(\Gamma_{k_0}; U_m(\overline{k}_0)) = U_m(k_0)$ for all $m \ge 1$. The same spectral-sequence and $\varprojlim^1$ argument yields
+\[
+H^a_{\cts}\bigl(\GG_n(k_0); E_n(k_0)_0^\times\bigr) \xrightarrow{\;\sim\;} H^a_{\cts}\bigl(\GG_n(\overline{k}_0); E_n(\overline{k}_0)_0^\times\bigr) \qquad (\forall a \ge 0),
+\]
+proving Theorem~\ref{thm:cohom}. \qed
+
+\section{Pro\'etale Descent Sheaves and Postnikov Truncation Comparison}\label{sec:sheaves}
+
+In Sections~\ref{sec:sheaves} and~\ref{sec:vanishing} we work over $k_0 = \FF_{p^n}$ with $G := \GG_n(k_0)$ and $E := E_n(k_0)$, as in~\cite[Corollary~11.4]{OAI26} and~\cite[p.~9]{Mor23}.
+
+\subsection{Pro\'etale Picard and delooping sheaves}\label{subsec:sheaves}
+
+Let $BG_{\proet}$ be the pro\'etale site of profinite $G$-sets~\cite{BS15,Mor23}, $\Sh^{\hyp}(BG_{\proet}, \Sp)$ the stable $\infty$-category of hypercomplete sheaves of spectra on $BG_{\proet}$, $\Sh^{\hyp}(BG_{\proet}, \Sp)_{\ge k}$ its $k$-connective subcategory, and $\Gamma(BG_{\proet}, -) := \Gamma(G/G, -)$ global sections. From~\cite[Theorems~A.I--A.III (Propositions~2.32 and~2.43, Theorems~3.1 and~3.10)]{Mor23}, we use three sheaves on $BG_{\proet}$:
+\begin{enumerate}
+\item $\underline{E} \in \Sh^{\hyp}(BG_{\proet}, \CAlg(\Sp_{K(n)}))$ with $\Gamma(G/*, \underline{E}) \simeq E$ and $\Gamma(G/G, \underline{E}) \simeq L_{K(n)} S_p^\wedge$;
+\item $\underline{\Mod}_{E, K}$ with $\Gamma(G/*, \underline{\Mod}_{E, K}) \simeq \Mod_E(\Sp_{K(n)})$ and $\Gamma(G/G, \underline{\Mod}_{E, K}) \simeq \Sp_{K(n)}$;
+\item $\underline{\fpic}(E) \in \Sh^{\hyp}(BG_{\proet}, \Sp)_{\ge 0}$, the stable hypersheafification of $P = \fpic \circ \underline{\Mod}_{E, K}$~\cite[Theorem~3.10]{Mor23}, with $\tau_{\ge 0}\Gamma(G/*, \underline{\fpic}(E)) \simeq \fpic(E)$, $\tau_{\ge 0}\Gamma(G/G, \underline{\fpic}(E)) \simeq \fpic(\Sp_{K(n)})$, and $\pi_{-1}\Gamma(G/G, \underline{\fpic}(E)) = \pi_0\Gamma(G/G, B\underline{\fpic}(E))$ carrying the relative Brauer filtration. Its homotopy sheaves are
+\[
+\pi_t \underline{\fpic}(E) \;\cong\; \Cont_G(-, \pi_t\fpic(E)) \;=\; \begin{cases}
+\Cont_G(-, \ZZ/2) & t = 0, \\
+\Cont_G(-, E_0^\times) & t = 1, \\
+\Cont_G(-, \pi_{t-1} E) & t \ge 2.
+\end{cases}
+\]
+\end{enumerate}
+
+For an $E_\infty$-ring spectrum $R$, let $\fgl_1(R)$ be its connective unit spectrum, so $\tau_{\ge 1}\fpic(R) \simeq \Sigma\fgl_1(R)$. For each $k \ge 1$, set $B^k\fgl_1(R) := \Sigma^k\fgl_1(R)$, and define
+\[
+\underline{\mathcal{G}}^{[k]}(E) \;:=\; \bigl(B^k\fgl_1(\underline{E})\bigr)^{\hyp} \;\in\; \Sh^{\hyp}\bigl(BG_{\proet}, \Sp\bigr)_{\ge k}.
+\]
+
+\begin{lemma}[Homotopy sheaves and $E_2$-page of $\underline{\mathcal{G}}^{[k]}(E)$]\label{lem:E2-page}
+For each $k \ge 1$, the homotopy sheaves of $\underline{\mathcal{G}}^{[k]}(E)$ on $BG_{\proet}$ are
+\[
+\pi_t\underline{\mathcal{G}}^{[k]}(E) \;\cong\; \begin{cases}
+0 & t < k, \\
+\Cont_G(-, E_0^\times) & t = k, \\
+\Cont_G(-, \pi_{t-k} E) & t \ge k + 1.
+\end{cases}
+\]
+The Postnikov descent spectral sequence
+\[
+E_2^{s,t}\bigl(\underline{\mathcal{G}}^{[k]}(E)\bigr) \;=\; H^s\bigl(BG_{\proet}; \pi_t\underline{\mathcal{G}}^{[k]}(E)\bigr) \;\Longrightarrow\; \pi_{t-s}\Gamma\bigl(BG_{\proet}, \underline{\mathcal{G}}^{[k]}(E)\bigr),
+\]
+with differentials $d_r^{s,t} \colon E_r^{s,t} \to E_r^{s+r, t+r-1}$, therefore has $E_2$-page
+\[
+E_2^{s,t}\bigl(\underline{\mathcal{G}}^{[k]}(E)\bigr) \;\cong\; \begin{cases}
+0 & t < k, \\
+H^s_{\cts}(G; E_0^\times) & t = k, \\
+H^s_{\cts}(G; \pi_{t-k} E) & t \ge k + 1.
+\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Since $B^k\fgl_1(R) = \Sigma^k\fgl_1(R) \simeq \Sigma^{k-1}\tau_{\ge 1}\fpic(R)$ naturally in $R \in \CAlg(\Sp)$ and stable hypersheafification is exact and $t$-exact, we get $\tau_{\ge 1}\underline{\fpic}(E) \simeq (\Sigma\fgl_1(\underline{E}))^{\hyp}$ and $\underline{\mathcal{G}}^{[k]}(E) \simeq \Sigma^{k-1}\tau_{\ge 1}\underline{\fpic}(E)$. The homotopy sheaves are then given by~\cite[Theorem~3.10]{Mor23}. Because $E_0^\times \cong \varprojlim_m (E_0/\frakm^m)^\times$ and $\pi_{t-k} E \cong \varprojlim_m (\pi_{t-k} E / \frakm^m \pi_{t-k} E)$ are countable inverse limits of finite discrete $G$-modules over $k_0 = \FF_{p^n}$, Bhatt--Scholze~\cite[Lemma~4.3.9(1), (2), (4)]{BS15} (cf.~\cite[Corollaries~2.41 and~3.11]{Mor23}) identifies their pro\'etale cohomology with $H^s_{\cts}(G; -)$.
+\end{proof}
+
+Because hypercomplete sheaves of spectra on $BG_{\proet}$ are Postnikov complete~\cite[\S2.2.2, Corollary~2.38, and Remark~2.40]{Mor23}, for each $k \ge 1$ the Postnikov tower $\underline{\mathcal{G}}^{[k]}(E) \simeq \lim_{q \to \infty} \tau_{\le q}\underline{\mathcal{G}}^{[k]}(E)$ induces on stable global sections the tower of spectra
+\[
+X_q^{[k]} \;:=\; \Gamma\bigl(BG_{\proet}, \tau_{\le q}\underline{\mathcal{G}}^{[k]}(E)\bigr), \qquad \Gamma\bigl(\underline{\mathcal{G}}^{[k]}(E)\bigr) \;\simeq\; \lim_{q \to \infty} X_q^{[k]},
+\]
+and a decreasing filtration on $\pi_m\Gamma(\underline{\mathcal{G}}^{[k]}(E))$ defined by
+\[
+F^s\pi_m\Gamma\bigl(\underline{\mathcal{G}}^{[k]}(E)\bigr) \;:=\; \ker\!\left(\pi_m\Gamma\bigl(\underline{\mathcal{G}}^{[k]}(E)\bigr) \longrightarrow \pi_m X_{s+m-1}^{[k]}\right).
+\]
+Recall from Section~\ref{subsec:statements} that $\kappa_n^{[k]} := F^{k+1}\pi_0\Gamma(BG_{\proet}, \underline{\mathcal{G}}^{[k]}(E))$.
+
+\begin{proposition}[Identification of $\kappa_n^{[1]}$ and $\kappa_n^{[2]}$]\label{prop:kappa-id}
+\begin{enumerate}
+\item For $k = 1$, the inclusion $\tau_{\ge 1}\underline{\fpic}(E) \simeq \underline{\mathcal{G}}^{[1]}(E) \to \underline{\fpic}(E)$ induces an isomorphism
+\[
+\kappa_n^{[1]} \;\xrightarrow{\;\sim\;}\; F^2\pi_0\Gamma\bigl(BG_{\proet}, \underline{\fpic}(E)\bigr) \;=\; \kappa_{n,p}.
+\]
+\item For $k = 2$, put $B\underline{\fpic}(E) := \Sigma\underline{\fpic}(E)$, so that $\Omega^\infty\Gamma(B\underline{\fpic}(E)) \simeq \Gamma(B\Pic(\underline{E}))$ as in~\cite[Lemma~5.12 and Corollary~5.14]{Mor23}. The relative Brauer group $\Br^0_n := \ker(\Br(\Sp_{K(n)}) \to \Br(E)^G)$ embeds into $\pi_0\lim_\Delta B\Pic(E^{\bullet+1}) \simeq \pi_0\Gamma(BG_{\proet}, B\underline{\fpic}(E))$ by~\cite[Proposition~5.11, Lemma~5.12, Definition~5.13, and Corollary~5.14]{Mor23}. Writing $\Br^{\ex}_n := \Br^0_n \cap F^3\pi_0\Gamma(BG_{\proet},\allowbreak B\underline{\fpic}(E))$, the map $\tau_{\ge 2} B\underline{\fpic}(E) \simeq \underline{\mathcal{G}}^{[2]}(E) \to B\underline{\fpic}(E)$ induces an isomorphism
+\[
+\kappa_n^{[2]} \;\xrightarrow{\;\sim\;}\; F^3\pi_0\Gamma\bigl(BG_{\proet}, B\underline{\fpic}(E)\bigr),
+\]
+giving an embedding $\Br^{\ex}_n \hookrightarrow \kappa_n^{[2]}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+To prove~(1), consider the fiber sequence $\underline{\mathcal{G}}^{[1]}(E) \to \underline{\fpic}(E) \to H\underline{\ZZ/2}$ and its $\tau_{\le 1}$-truncation. Because $\pi_1\Gamma(H\underline{\ZZ/2}) = H^{-1}_{\cts}(G; \ZZ/2) = 0$, taking global sections yields two short exact sequences in degree $0$. Both maps $\pi_0\Gamma(\underline{\mathcal{G}}^{[1]}(E)) \hookrightarrow \pi_0\Gamma(\underline{\fpic}(E))$ and $\pi_0\Gamma(\tau_{\le 1}\underline{\mathcal{G}}^{[1]}(E)) \hookrightarrow \pi_0\Gamma(\tau_{\le 1}\underline{\fpic}(E))$ are therefore injective. Their cokernels both equal $H^0_{\cts}(G; \ZZ/2) = \ZZ/2$, since $\Sigma L_{K(n)} S_p^\wedge \in \Pic(\Sp_{K(n)}) = \pi_0\Gamma(\underline{\fpic}(E))$ maps to the generator of $\ZZ/2$ in each row, and the map between cokernels is the identity. Applying the snake lemma gives an isomorphism on kernels $\kappa_n^{[1]} \xrightarrow{\sim} F^2\pi_0\Gamma(\underline{\fpic}(E))$. By~\cite[Theorem~4.4]{Mor23} together with Theorem~\ref{thm:cohom}(3), which identifies the algebraic Picard group over $k_0 = \FF_{p^n}$ with that over $\overline{\FF}_p$, this kernel coincides with $\kappa_{n,p}$.
+
+For~(2), suspending once gives $\underline{\mathcal{G}}^{[2]}(E) \to B\underline{\fpic}(E) \to \Sigma H\underline{\ZZ/2}$ and its $\tau_{\le 2}$-truncation, with $\pi_1\Gamma(\Sigma H\underline{\ZZ/2}) = H^0_{\cts}(G; \ZZ/2)$ and $\pi_0\Gamma(\Sigma H\underline{\ZZ/2}) = H^1_{\cts}(G; \ZZ/2)$. Applying $\Gamma$ gives a commutative diagram with exact rows:
+{\small\setlength{\arraycolsep}{2.5pt}
+\[
+\begin{array}{ccccccccc}
+\pi_1\Gamma(B\underline{\fpic}(E)) & \to & H^0_{\cts}(G; \ZZ/2) & \xrightarrow{\partial} & \pi_0\Gamma(\underline{\mathcal{G}}^{[2]}(E)) & \to & \pi_0\Gamma(B\underline{\fpic}(E)) & \to & H^1_{\cts}(G; \ZZ/2) \\[3pt]
+\downarrow & & \Vert & & \downarrow & & \downarrow & & \Vert \\[3pt]
+\pi_1\Gamma(\tau_{\le 2} B\underline{\fpic}(E)) & \to & H^0_{\cts}(G; \ZZ/2) & \xrightarrow{\partial_2} & \pi_0\Gamma(\tau_{\le 2}\underline{\mathcal{G}}^{[2]}(E)) & \to & \pi_0\Gamma(\tau_{\le 2} B\underline{\fpic}(E)) & \to & H^1_{\cts}(G; \ZZ/2).
+\end{array}
+\]
+}
+Because $\Sigma L_{K(n)} S_p^\wedge \in \Pic(\Sp_{K(n)}) = \pi_1\Gamma(B\underline{\fpic}(E))$ hits the generator of $H^0_{\cts}(G; \ZZ/2) = \ZZ/2$, both left arrows are surjective, so $\partial = 0$ and $\partial_2 = 0$. The middle arrows $\pi_0\Gamma(\underline{\mathcal{G}}^{[2]}(E)) \hookrightarrow \pi_0\Gamma(B\underline{\fpic}(E))$ and $\pi_0\Gamma(\tau_{\le 2}\underline{\mathcal{G}}^{[2]}(E)) \hookrightarrow \pi_0\Gamma(\tau_{\le 2} B\underline{\fpic}(E))$ are therefore injective. Any class in $F^3\pi_0\Gamma(B\underline{\fpic}(E))$ vanishes in $\pi_0\Gamma(\tau_{\le 2} B\underline{\fpic}(E))$ and hence in $H^1_{\cts}(G; \ZZ/2)$, so it lifts uniquely to $\pi_0\Gamma(\underline{\mathcal{G}}^{[2]}(E))$, and injectivity in the bottom row forces the lift into $\kappa_n^{[2]}$. Thus $\kappa_n^{[2]} \xrightarrow{\sim} F^3\pi_0\Gamma(B\underline{\fpic}(E))$. Since $\Br^0_n$ embeds into $\pi_0\lim_\Delta B\Pic(E^{\bullet+1}) \simeq \pi_0\Gamma(BG_{\proet}, B\underline{\fpic}(E))$ by~\cite[Proposition~5.11, Lemma~5.12, Definition~5.13, and Corollary~5.14]{Mor23}, restricting to $F^3$ yields $\Br^{\ex}_n \hookrightarrow \kappa_n^{[2]}$.
+\end{proof}
+
+\subsection{Postnikov truncation comparison}\label{subsec:causal}
+
+For any sheaf of spectra $\mathcal{F} \in \Sh(BG_{\proet}, \Sp)$ and integers $A \le B$, set $\tau_{[A, B]}\mathcal{F} := \tau_{\le B}\tau_{\ge A}\mathcal{F}$, and define the cumulative differential drift
+\[
+\Delta_r \;:=\; \sum_{j=2}^{r} (j - 1) \;=\; \frac{r(r - 1)}{2} \quad (r \ge 2), \qquad \Delta_1 := 0.
+\]
+
+\begin{lemma}[Truncation stability in the causal strip]\label{lem:causal-strip}
+Let $\mathcal{F} \in \Sh(BG_{\proet}, \Sp)$ and let $A \le B$ be integers. Under the canonical span $\mathcal{F} \leftarrow \tau_{\ge A}\mathcal{F} \to \tau_{[A, B]}\mathcal{F}$, for every page $r \ge 2$ the induced morphisms of Postnikov descent spectral sequences
+\[
+E_r^{s', t'}(\mathcal{F}) \;\longleftarrow\; E_r^{s', t'}(\tau_{\ge A}\mathcal{F}) \;\longrightarrow\; E_r^{s', t'}(\tau_{[A, B]}\mathcal{F})
+\]
+are isomorphisms for every $s' \ge 0$ and every integer $t'$ satisfying $A + \Delta_{r-1} \le t' \le B - \Delta_{r-1}$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $r \ge 2$. When $r = 2$, we have $\Delta_1 = 0$. The span induces isomorphisms on $\pi_{t'}$ for $A \le t' \le B$, hence on $E_2^{s', t'} = H^{s'}(BG_{\proet}; \pi_{t'}(-))$ for all $s' \ge 0$ and $A \le t' \le B$.
+
+Assume the claim at page $r \ge 2$, and take $s' \ge 0$ and $A + \Delta_r \le t' \le B - \Delta_r$. Look at the incoming and outgoing $d_r$-differentials at $(s', t')$:
+\[
+E_r^{s'-r,\, t'-(r-1)} \xrightarrow{\;d_r\;} E_r^{s',\, t'} \xrightarrow{\;d_r\;} E_r^{s'+r,\, t'+(r-1)},
+\]
+with the left group zero when $s' < r$. Because $\Delta_r - (r - 1) = \Delta_{r-1}$, all three internal degrees lie in $[A + \Delta_{r-1}, B - \Delta_{r-1}]$:
+\[
+A + \Delta_{r-1} \;\le\; t' - (r - 1) \;<\; t' \;<\; t' + (r - 1) \;\le\; B - \Delta_{r-1}.
+\]
+By induction, both maps of spectral sequences are isomorphisms at all three bidegrees. Taking homology gives isomorphisms on $E_{r+1}^{s', t'}$.
+\end{proof}
+
+\begin{theorem}[Causal-cone comparison with the $K(n)$-local $E$-Adams spectral sequence]\label{thm:causal}
+Let $k \ge 1$ and $r_0 \ge 2$ be integers, and set
+\[
+T_0(k, r_0) \;:=\; k + 3\Delta_{r_0 - 1} + 1 \;=\; k + \frac{3(r_0 - 1)(r_0 - 2)}{2} + 1.
+\]
+Then for every $s \ge 0$ and every $t \ge T_0(k, r_0)$, there is a canonical isomorphism of $E_{r_0}$-pages:
+\[
+E_{r_0}^{s, t}\bigl(\underline{\mathcal{G}}^{[k]}(E)\bigr) \;\cong\; E_{r_0}^{s, t-k}(\underline{E}).
+\]
+\end{theorem}
+
+\begin{proof}
+The case $r_0 = 2$ is immediate from Lemma~\ref{lem:E2-page}, because $\Delta_1 = 0$ and $T_0(k, 2) = k + 1$.
+
+Assume $r_0 \ge 3$ and $t \ge T_0(k, r_0)$. Putting $a := t - k - \Delta_{r_0 - 1}$, $A := a + k$, and $B := 2a + k - 1$, we have $a \ge 2\Delta_{r_0 - 1} + 1 \ge 3$ and
+\[
+A + \Delta_{r_0 - 1} \;=\; t, \qquad B - \Delta_{r_0 - 1} \;=\; 2t - k - 3\Delta_{r_0 - 1} - 1 \;\ge\; t.
+\]
+Since $a \ge 2$,~\cite[Corollary~5.2.3]{MS16} gives a natural equivalence $\tau_{[a, 2a-1]}\fgl_1(R) \simeq \tau_{[a, 2a-1]} R$ for $R \in \CAlg(\Sp)$, and after $\Sigma^k$,
+\[
+\tau_{[A, B]} B^k\fgl_1(R) \;\simeq\; \Sigma^k\tau_{[a, 2a-1]}\fgl_1(R) \;\simeq\; \Sigma^k\tau_{[a, 2a-1]} R \;\simeq\; \tau_{[A, B]}\Sigma^k R.
+\]
+Evaluating at $\underline{E}$ and applying the exact, $t$-exact functor $(-)^{\hyp}$ gives
+\[
+\tau_{[A, B]}\underline{\mathcal{G}}^{[k]}(E) \;\simeq\; \tau_{[A, B]}\bigl(\Sigma^k\underline{E}\bigr)
+\]
+in $\Sh^{\hyp}(BG_{\proet}, \Sp)$, and Lemma~\ref{lem:causal-strip} gives
+\[
+E_{r_0}^{s, t}\bigl(\underline{\mathcal{G}}^{[k]}(E)\bigr) \;\cong\; E_{r_0}^{s, t}\bigl(\tau_{[A, B]}\underline{\mathcal{G}}^{[k]}(E)\bigr) \;\cong\; E_{r_0}^{s, t}\bigl(\tau_{[A, B]}\Sigma^k\underline{E}\bigr) \;\cong\; E_{r_0}^{s, t}(\Sigma^k\underline{E}) \;\cong\; E_{r_0}^{s, t-k}(\underline{E}). \qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:mor}
+For $k = 1$, Mor~\cite[Theorem~A.IV(i)--(ii)]{Mor23} obtains a tighter range $2 \le r \le t - 1$ with $d_t(x) = d_t^{\ASS}(x) + x^2$, which makes the bound linear in $r_0$. For finiteness at arbitrary $k \ge 1$, Theorem~\ref{thm:causal} suffices and matches $T_0(k, 2) = k + 1$.
+\end{remark}
+
+\section{Quadrant Vanishing, Mittag--Leffler Collapse, and Proof of Theorem~\ref{thm:brauer}}\label{sec:vanishing}
+
+\subsection{Horizontal vanishing}\label{subsec:quadrant}
+
+Up to d\'ecalage (preserving $s$ and shifting the page by at most one), the pro\'etale descent spectral sequence for $\underline{E} = \underline{E}_n(\FF_{p^n})$ agrees with the $K(n)$-local $E_n(\FF_{p^n})$-Adams spectral sequence~\cite[Theorem~1]{DH04}, \cite[Corollary~4.4, Theorem~4.18, and Proposition~10.10]{Mat16}, \cite[Theorem~4.6 and Proposition~4.13]{Hea23}, \cite[Propositions~2.43 and~2.44]{Mor23}, \cite[\S12.1]{OAI26}. Consequently, there exist integers $r_0 \ge 2$ and $N_0 \ge 1$, depending only on $p$ and $n$, such that
+\begin{equation}\label{eq:hvl}
+E_{r_0}^{s, u}(\underline{E}) \;=\; 0 \qquad \text{for all } s \ge N_0 \text{ and all } u \in \ZZ.
+\end{equation}
+Combining~\eqref{eq:hvl} with Theorem~\ref{thm:causal} yields the following vanishing quadrant.
+
+\begin{corollary}\label{cor:quadrant}
+With $r_0 \ge 2$, $N_0 \ge 1$, and $T_0(k, r_0) = k + \frac{3(r_0 - 1)(r_0 - 2)}{2} + 1$,
+\[
+E_{r_0}^{s, t}\bigl(\underline{\mathcal{G}}^{[k]}(E)\bigr) \;=\; 0 \qquad \text{for all } s \ge N_0 \text{ and } t \ge T_0(k, r_0).
+\]
+In stem $m \in \ZZ$, putting $S_0(k, m) := \max(N_0,\, T_0(k, r_0) - m)$ gives $E_{r_0}^{s, s+m}(\underline{\mathcal{G}}^{[k]}(E)) = 0$ for all $s \ge S_0(k, m)$.
+\end{corollary}
+
+The truncation window, vanishing quadrant, and exponent $e_p(t)$ of Theorem~\ref{thm:cohom}(2) are shown in Figure~\ref{fig:mechanism}.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_causal_cone_and_exponents.pdf}
+\caption{\textbf{(a)}~The $(s, t)$-plane for $\underline{\mathcal{G}}^{[k]}(E)$ at $k = 1$ with $r_0 = 4$, $N_0 = 12$ ($\Delta_3 = 3$, $T_0(1, 4) = 11$): differentials $d_2, \dots, d_{r_0-1}$ at $(13, 13)$ lie in $[A, B] = [10, 18]$, giving vanishing in $s \ge N_0$, $t \ge T_0$ and stopping the filtration of $\kappa_{n,p}$ at $S_0(1) = 12$. \textbf{(b)}~The exponent $e_p(t)$ of Theorem~\ref{thm:cohom}(2) for $1 \le t \le 24$ and $p = 2, 3, 5$: for $p > 2$, $e_p(t) = 0$ if $(p - 1) \nmid t$, and nonzero weights are killed by $p^{e_p(t)}$.}
+\label{fig:mechanism}
+\end{figure}
+
+\subsection{Convergence and finite filtration length}\label{subsec:ML}
+
+We deduce strong convergence, $\varprojlim^1$-vanishing, and finite filtration length directly from the exact couple of $\{X_q^{[k]}\}$, avoiding any finiteness assumption on $H^s_{\cts}(G; E_0^\times)$.
+
+\begin{theorem}[Uniform Mittag--Leffler collapse and finite filtration length]\label{thm:ML}
+Fix $k \ge 1$ and $m \in \ZZ$. Set $X_q := X_q^{[k]} = \Gamma(BG_{\proet}, \tau_{\le q}\underline{\mathcal{G}}^{[k]}(E))$, $S_0 := S_0(k, m)$, and $Q_0 := S_0 + m$.
+\begin{enumerate}
+\item For every $q \ge Q_0$ and every $N \ge q + r_0 - 2$,
+\[
+\im\!\bigl(\pi_{m+1}(X_N) \to \pi_{m+1}(X_q)\bigr) \;=\; \im\!\bigl(\pi_{m+1}(X_{q + r_0 - 2}) \to \pi_{m+1}(X_q)\bigr).
+\]
+Hence $\varprojlim_q^1 \pi_{m+1}(X_q) = 0$, and $\pi_m\Gamma(\underline{\mathcal{G}}^{[k]}(E)) \to \varprojlim_q \pi_m(X_q)$ is an isomorphism.
+\item For every $q \ge Q_0$,
+\[
+\ker\!\bigl(\pi_m(X_{q + r_0 - 2}) \to \pi_m(X_{q - 1})\bigr) \;=\; \ker\!\bigl(\pi_m(X_{q + r_0 - 2}) \to \pi_m(X_q)\bigr).
+\]
+Hence $\varprojlim_q \pi_m(X_q) \to \pi_m(X_{Q_0 - 1})$ is injective, and $F^{S_0}\pi_m\Gamma(\underline{\mathcal{G}}^{[k]}(E)) = 0$.
+\item For every $0 \le s < S_0$, the quotient
+\[
+F^s\pi_m\Gamma\bigl(\underline{\mathcal{G}}^{[k]}(E)\bigr) \big/ F^{s+1}\pi_m\Gamma\bigl(\underline{\mathcal{G}}^{[k]}(E)\bigr)
+\]
+is canonically isomorphic to $E_\infty^{s, s+m}(\underline{\mathcal{G}}^{[k]}(E))$. This group stabilizes by page $\max(r_0, S_0 - s + 1, s + 1)$ and is a subquotient of $E_2^{s, s+m}(\underline{\mathcal{G}}^{[k]}(E))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $F_t = \fib(X_t \to X_{t-1})$ and $F_{b, a} = \fib(X_b \to X_a)$ for $b \ge a$; then $\pi_m(F_t) = E_2^{t-m, t}(\underline{\mathcal{G}}^{[k]}(E))$. Because $d_j$ ($j \ge 2$) goes from $E_j^{t-m, t}$ to $E_j^{t-m+j, t+j-1}$, the exact couple of $\{X_q\}$ gives, for $r \ge 2$,
+\begin{equation}\label{eq:exact-couple}
+E_r^{t-m, t} \;=\; \frac{\im\!\bigl(\pi_m(F_{t+r-2, t-1}) \to \pi_m(F_t)\bigr)}{\im\!\bigl(\pi_{m+1}(F_{t-1, t-r+1}) \to \pi_m(F_t)\bigr)},
+\end{equation}
+where the numerator map comes from $X_{t+r-2} \to X_t$ (all of $\pi_m(F_t)$ if $r = 2$) and the denominator map is the boundary of $F_t \to F_{t, t-r+1} \to F_{t-1, t-r+1}$ (zero if $r = 2$).
+
+\emph{Proof of~(1).} Fix $q \ge Q_0$. We prove by induction on $N \ge q + r_0 - 2$ that any lift $z_N \in \pi_{m+1}(X_N)$ of a class $z \in \im(\pi_{m+1}(X_{q + r_0 - 2}) \to \pi_{m+1}(X_q))$ can be modified to a lift $z_{N+1} \in \pi_{m+1}(X_{N+1})$ with the same image $z$ in $\pi_{m+1}(X_q)$. Let $\delta_N = \partial(z_N) \in \pi_m(F_{N+1}) = E_2^{N+1-m, N+1}$ be the obstruction to lifting $z_N$ along $X_{N+1} \to X_N$. By naturality of boundary maps for $X_{N+r_0-1} \to X_{N+1} \to X_N$, the class $\delta_N$ lifts to $\pi_m(F_{N+r_0-1, N}) = \pi_m(F_{(N+1)+(r_0-2), (N+1)-1})$, so it lies in the numerator of $E_{r_0}^{N+1-m, N+1}$. Since $N \ge q + r_0 - 2 \ge Q_0 = S_0 + m$, we have $N + 1 - m > S_0$ and $N + 1 > T_0(k, r_0)$; hence $E_{r_0}^{N+1-m, N+1} = 0$ by Corollary~\ref{cor:quadrant}. Thus $\delta_N$ lies in the image of $\pi_{m+1}(F_{N, N+2-r_0}) \to \pi_m(F_{N+1})$, say hit by $w_N \in \pi_{m+1}(F_{N, N+2-r_0})$. Applying the octahedral axiom to $X_{N+1} \to X_N \to X_{N+2-r_0}$, this map factors through $\pi_{m+1}(X_N) \xrightarrow{\partial} \pi_m(F_{N+1})$. Write $\overline{w}_N \in \pi_{m+1}(X_N)$ for the image of $w_N$. Then $\overline{w}_N$ maps to $0$ in $\pi_{m+1}(X_{N+2-r_0})$ (and hence in $\pi_{m+1}(X_q)$, because $N + 2 - r_0 \ge q$), while $\partial(z_N - \overline{w}_N) = 0$. Consequently $z_N - \overline{w}_N$ lifts to some $z_{N+1} \in \pi_{m+1}(X_{N+1})$ with image $z$ in $\pi_{m+1}(X_q)$. This proves Mittag--Leffler for $\{\pi_{m+1}(X_q)\}_q$, hence $\varprojlim_q^1 \pi_{m+1}(X_q) = 0$ and $\pi_m\Gamma(\underline{\mathcal{G}}^{[k]}(E)) \xrightarrow{\sim} \varprojlim_q \pi_m(X_q)$.
+
+\emph{Proof of~(2).} Take $q \ge Q_0$ and $x \in \pi_m(X_{q+r_0-2})$ whose image $y \in \pi_m(X_q)$ goes to $0$ in $\pi_m(X_{q-1})$ along
+\[
+\pi_m(X_{q+r_0-2}) \longrightarrow \pi_m(X_q) \longrightarrow \pi_m(X_{q-1}).
+\]
+Choose a lift $\widehat{x} \in \pi_m(F_{q+r_0-2, q-1})$ of $x$; its image $\widetilde{y} \in \pi_m(F_q) = E_2^{q-m, q}$ maps to $y$ and belongs to the numerator of $E_{r_0}^{q-m, q}$. Because $q - m \ge S_0 \ge N_0$ and $q \ge Q_0 \ge T_0(k, r_0)$, Corollary~\ref{cor:quadrant} gives $E_{r_0}^{q-m, q} = 0$. Therefore
+\[
+\widetilde{y} \in \im\bigl(\pi_{m+1}(F_{q-1, q-r_0+1}) \to \pi_m(F_q)\bigr) \subseteq \im\bigl(\pi_{m+1}(X_{q-1}) \to \pi_m(F_q)\bigr) = \ker\bigl(\pi_m(F_q) \to \pi_m(X_q)\bigr),
+\]
+which forces $y = 0$. By induction on $q \ge Q_0$, any $(y_q) \in \varprojlim_q \pi_m(X_q)$ with $y_{Q_0 - 1} = 0$ is zero. Hence $\varprojlim_q \pi_m(X_q) \to \pi_m(X_{Q_0 - 1})$ is injective, i.e., $F^{S_0}\pi_m\Gamma(\underline{\mathcal{G}}^{[k]}(E)) = 0$.
+
+\emph{Proof of~(3).} Let $0 \le s < S_0$, $t = s + m$, and $r_1 = \max(r_0, S_0 - s + 1, s + 1)$. Any differential $d_r$ entering $(s, t)$ vanishes for $r \ge s + 1$ because $s - r < 0$, and any $d_r$ leaving $(s, t)$ hits $(s + r, t + r - 1)$, where $E_r = 0$ once $r \ge \max(r_0, S_0 - s + 1)$ by Corollary~\ref{cor:quadrant}. Hence $E_r^{s, t} = E_{r_1}^{s, t} = E_\infty^{s, t}$ for all $r \ge r_1$, which is a subquotient of $E_2^{s, t}$.
+
+For $r \ge r_1$ we have $t - r + 1 = s + m - r + 1 \le m$, so $\pi_{m+1}(X_{t-r+1}) = 0$ (since $\tau_{\le q}\underline{\mathcal{G}}^{[k]}(E)$ is $q$-truncated and $H^{s'} = 0$ for $s' < 0$, so $\pi_i(X_q) = 0$ whenever $i > q$). From $F_{t-1, t-r+1} \to X_{t-1} \to X_{t-r+1}$, the map
+\[
+\pi_{m+1}(F_{t-1, t-r+1}) \twoheadrightarrow \pi_{m+1}(X_{t-1})
+\]
+is surjective; the denominator in~\eqref{eq:exact-couple} is therefore $\im(\pi_{m+1}(X_{t-1}) \to \pi_m(F_t)) = \ker(\pi_m(F_t) \to \pi_m(X_t))$ for all $r \ge r_1$. By exactness of $F_{t+r-2, t-1} \to X_{t+r-2} \to X_{t-1}$,
+\[
+E_r^{s, t} \;\cong\; \im\bigl(\pi_m(X_{t+r-2}) \to \pi_m(X_t)\bigr) \cap \ker\bigl(\pi_m(X_t) \to \pi_m(X_{t-1})\bigr) \qquad (r \ge r_1).
+\]
+Since the left-hand side does not depend on $r \ge r_1$, the right-hand side equals $(\bigcap_{N \ge t} \im(\pi_m(X_N) \to \pi_m(X_t))) \cap \ker(\pi_m(X_t) \to \pi_m(X_{t-1}))$. Applying~(1) in stems $m - 1$ and $m$ gives the Mittag--Leffler condition for $\{\pi_m(X_q)\}_q$ and identifies $\bigcap_{N \ge t} \im(\pi_m(X_N) \to \pi_m(X_t))$ with $\im(\varprojlim_q \pi_m(X_q) \to \pi_m(X_t)) = \im(\pi_m\Gamma(\underline{\mathcal{G}}^{[k]}(E)) \to \pi_m(X_t))$. Since $F^s\pi_m\Gamma = \ker(\pi_m\Gamma \to \pi_m(X_{t-1}))$ and $F^{s+1}\pi_m\Gamma = \ker(\pi_m\Gamma \to \pi_m(X_t))$, this yields $E_\infty^{s, t} \cong F^s\pi_m\Gamma(\underline{\mathcal{G}}^{[k]}(E)) / F^{s+1}\pi_m\Gamma(\underline{\mathcal{G}}^{[k]}(E))$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:brauer} and Theorem~\ref{thm:picard}(1)}\label{subsec:proof-brauer}
+
+In stem $m = 0$, Theorem~\ref{thm:ML} with $S_0(k) = S_0(k, 0) = \max(N_0, k + \frac{3(r_0 - 1)(r_0 - 2)}{2} + 1)$ gives a finite separated filtration
+\[
+0 \;=\; F^{S_0(k)}\kappa_n^{[k]} \;\subseteq\; F^{S_0(k)-1}\kappa_n^{[k]} \;\subseteq\; \cdots \;\subseteq\; F^{k+1}\kappa_n^{[k]} \;=\; \kappa_n^{[k]}.
+\]
+For $k + 1 \le s < S_0(k)$, the subquotient $F^s\kappa_n^{[k]} / F^{s+1}\kappa_n^{[k]} \cong E_\infty^{s, s}(\underline{\mathcal{G}}^{[k]}(E))$ is a subquotient of $E_2^{s, s}(\underline{\mathcal{G}}^{[k]}(E)) \cong H^s_{\cts}(\GG_n(k_0); \pi_{s-k} E_n(k_0))$ (Lemma~\ref{lem:E2-page}). When $s - k$ is odd, $\pi_{s-k} E_n(k_0) = 0$ and $E_2^{s, s} = 0$. When $s - k = 2t$ is even, we have $1 \le t < (S_0(k) - k)/2$; by Theorem~\ref{thm:cohom}(2), $H^s_{\cts}(\GG_n(k_0); \pi_{2t} E_n(k_0))$ is a finite abelian $p$-group killed by $p^{e_p(t)}$, and vanishes if $p > 2$ and $(p - 1) \nmid t$. Since $\kappa_n^{[k]} \subseteq \pi_0\Gamma(BG_{\proet}, \underline{\mathcal{G}}^{[k]}(E))$ is abelian and has at most $L_{n,p}(k)$ nonzero filtration quotients, it is a finite abelian $p$-group whose exponent divides the product of the quotient exponents. This proves Parts~(1) and~(2) of Theorem~\ref{thm:brauer}; Proposition~\ref{prop:kappa-id} yields Part~(3) and Theorem~\ref{thm:picard}(1).
+
+For Part~(4) of Theorem~\ref{thm:brauer}, assume $p > n + 1$. Then $P_n$ is $p$-torsion-free of $p$-cohomological dimension $n^2$~\cite{Laz65} and $[\GG_n(k_0) : P_n] = n$ is coprime to $p$, so $\cd_p(\GG_n(k_0)) = n^2$ and $E_2^{s, u}(\underline{E}) = 0$ for all $s \ge n^2 + 1$. Taking $r_0 = 2$ and $N_0 = n^2 + 1$ gives $\Delta_1 = 0$ and $S_0(k) = \max(n^2 + 1, k + 1)$. If also $2p - 2 > n^2 - k$, then either $k \ge n^2 + 1$ (so the range $k + 1 \le s < S_0(k)$ is empty) or $k \le n^2$ (so $S_0(k) - k - 1 = n^2 - k < 2(p - 1)$ and $L_{n,p}(k) = 0$). Hence $\kappa_n^{[k]} = 0$. \qed
+
+\section{Topological Structure of Hopkins's Picard Group and the Picard Spectrum}\label{sec:structure}
+
+\subsection{Proof of Theorem~\ref{thm:picard}(2)}\label{subsec:proof-picard}
+
+The height-$1$ classification is classical~\cite{HMS94}. Assume $n \ge 2$, and consider the short exact sequence of profinite abelian groups
+\begin{equation}\label{eq:pic-ses}
+0 \longrightarrow \kappa_{n,p} \longrightarrow \Pic(\Sp_{K(n)}) \xrightarrow{\;\varepsilon\;} \im(\varepsilon) \longrightarrow 0,
+\end{equation}
+where $\Pic(\Sp_{K(n)})$ carries its profinite topology~\cite[Proposition~2.1.3]{BSSW25}, \cite{LZ25}, $\varepsilon$ is continuous, $\kappa_{n,p} = \ker(\varepsilon)$ is finite (hence closed), and $\im(\varepsilon) \subseteq \Pic^{\alg}_{n,p}$ is compact (hence closed, carrying the quotient profinite topology). By Barthel--Schlank--Stapleton--Weinstein~\cite[Theorem~2.4.3 and Corollary~2.4.5]{BSSW25}:
+\begin{itemize}
+\item for $(n, p) \ne (2, 2)$, $\varepsilon$ is surjective onto $\Pic^{\alg}_{n,p} \cong \ZZ_p^{\oplus 2} \oplus F_{n,p}$, where $F_{n,p} = \ZZ/(2p^n - 2)$ for odd $p$ and $F_{n,2} = \ZZ/(2^n - 1) \oplus (\ZZ/2)^{\oplus 2}$ for $p = 2$, $n \ge 3$;
+\item for $(n, p) = (2, 2)$, $\im(\varepsilon)$ is a direct summand of $\Pic^{\alg}_{2,2} \cong \ZZ_2^{\oplus 2} \oplus \ZZ/3 \oplus (\ZZ/2)^{\oplus 3}$ of index at most $2$. Since any finite-index direct summand preserves the free $\ZZ_2$-rank (and can omit at most one $\ZZ/2$ summand), we have $\im(\varepsilon) \cong \ZZ_2^{\oplus 2} \oplus F'_{2,2}$ with $F'_{2,2} \cong \ZZ/3 \oplus (\ZZ/2)^{\oplus c}$, $c \in \{2, 3\}$.
+\end{itemize}
+
+Write $\im(\varepsilon) = P \oplus F$ where $P \cong \ZZ_p^{\oplus 2}$ and $F$ is the finite torsion summand ($F_{n,p}$ or $F'_{2,2}$), and set $T_{n,p} := \varepsilon^{-1}(F) \subseteq \Pic(\Sp_{K(n)})$. Restricting~\eqref{eq:pic-ses} gives a short exact sequence of finite abelian groups
+\begin{equation}\label{eq:tors-ses}
+0 \longrightarrow \kappa_{n,p} \longrightarrow T_{n,p} \xrightarrow{\;\varepsilon\;} F \longrightarrow 0,
+\end{equation}
+so $T_{n,p}$ is finite of order $|\kappa_{n,p}| \cdot |F|$ by Theorem~\ref{thm:picard}(1).
+
+Next consider the induced short exact sequence
+\[
+0 \longrightarrow T_{n,p} \longrightarrow \Pic(\Sp_{K(n)}) \xrightarrow{\;\pi_P \circ \varepsilon\;} \ZZ_p^{\oplus 2} \longrightarrow 0.
+\]
+Split $\Pic(\Sp_{K(n)}) = \Pic_{n,p}^{(p)} \oplus \prod_{\ell \ne p} \Pic_{n,p}^{(\ell)}$ into its Sylow pro-$\ell$ components. Since $\ZZ_p^{\oplus 2}$ is pro-$p$, the map $\pi_P \circ \varepsilon$ factors through a continuous $\ZZ_p$-module surjection $\Pic_{n,p}^{(p)} \twoheadrightarrow \ZZ_p^{\oplus 2}$. Choose lifts $\tilde{e}_1, \tilde{e}_2 \in \Pic_{n,p}^{(p)}$ of the standard generators of $\ZZ_p^{\oplus 2}$ (for odd $p$, \cite[\S2.3 and Theorem~2.4.3]{BSSW25} give $\Sigma^{2p^n - 2} S_{K(n)}$ and $S_{K(n)}[\det]^{\otimes (p-1)}$). They define a $\ZZ_p$-linear splitting $\sigma \colon \ZZ_p^{\oplus 2} \to \Pic_{n,p}^{(p)}$, $(a, b) \mapsto a\tilde{e}_1 + b\tilde{e}_2$, which is continuous because every open subgroup of the pro-$p$ group $\Pic_{n,p}^{(p)}$ has $p$-power index and hence contains $p^m \Pic_{n,p}^{(p)}$ for $m \gg 0$. As $T_{n,p}$ is finite, the continuous bijection $\ZZ_p^{\oplus 2} \oplus T_{n,p} \to \Pic(\Sp_{K(n)})$ of compact Hausdorff groups is an isomorphism. For odd $p$ and $n \ge 2$, $\kappa_{n,p}$ is a finite $p$-group while $|F| = 2p^n - 2$ is prime to $p$, so $\Ext^1_{\ZZ}(F, \kappa_{n,p}) = 0$ and~\eqref{eq:tors-ses} splits canonically as $T_{n,p} \cong \ZZ/(2p^n - 2) \oplus \kappa_{n,p}$. \qed
+
+\subsection{Unit groups and proof of Theorem~\ref{thm:pic-spectrum}}\label{subsec:proof-pic-spectrum}
+
+To handle $t = 1$ in Theorem~\ref{thm:pic-spectrum} without assuming that $\pi_0(L_{K(n)} S_p^\wedge)$ is reduced or $p$-torsion-free, we use the following general lemma (proved in Appendix~\ref{app:units}).
+
+\begin{lemma}[Unit group of a finite commutative $\ZZ_p$-algebra]\label{lem:units}
+Let $A$ be a commutative ring that is finitely generated as a $\ZZ_p$-module. Then $A^\times$ is a topologically finitely generated profinite abelian group,
+\[
+A^\times \;\cong\; \ZZ_p^{\oplus d} \oplus T,
+\]
+with $T$ finite and $d = \rank_{\ZZ_p}(A) = \dim_{\QQ_p}(A \otimes_{\ZZ_p} \QQ_p)$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pic-spectrum}]
+By~\cite[\S2.2]{MS16}, $\tau_{\ge 0}\Omega\fpic(\Sp_{K(n)}) \simeq \fgl_1(L_{K(n)} S_p^\wedge)$, so
+\begin{align*}
+\pi_0\fpic(\Sp_{K(n)}) &= \Pic(\Sp_{K(n)}), \qquad \pi_1\fpic(\Sp_{K(n)}) \cong \pi_0(L_{K(n)} S_p^\wedge)^\times, \\
+\pi_t\fpic(\Sp_{K(n)}) &\cong \pi_{t-1}(L_{K(n)} S_p^\wedge) \qquad (t \ge 2).
+\end{align*}
+Statements~(1) and~(3) are Theorem~\ref{thm:picard} and~\cite[Theorem~1.1]{OAI26}; statement~(2) follows from Lemma~\ref{lem:units} applied to $A = \pi_0(L_{K(n)} S_p^\wedge)$, which is finitely generated over $\ZZ_p$ by~\cite[Theorem~1.1]{OAI26}.
+\end{proof}
+
+\section{Finite-Type Invertible \texorpdfstring{$K(n)$}{K(n)}-Local Spectra}\label{sec:finite-type}
+
+We now prove Theorem~\ref{thm:finite-type}, keeping $k_0 = \FF_{p^n}$, $\overline{k}_0 = \overline{\FF}_p$, $A_n := (E_n(\overline{k}_0))_0$, and $A_n^{\fin} := (E_n(k_0))_0$.
+
+\begin{lemma}[Mod-$p$ base change from $k_0$ to $\overline{k}_0$]\label{lem:modp-basechange}
+Let $\Gamma_{k_0} = \ker(\GG_n(\overline{k}_0) \twoheadrightarrow \GG_n(k_0)) = \Gal(\overline{k}_0/k_0) \cong \widehat{\ZZ}$. Then inflation
+\[
+\infmap \colon H^1_{\cts}\!\left(\GG_n(k_0),\, (A_n^{\fin}/pA_n^{\fin})^*\right) \longrightarrow H^1_{\cts}\!\left(\GG_n(\overline{k}_0),\, (A_n/pA_n)^*\right)
+\]
+is an isomorphism. In particular, $X \in \Pic^0(\Sp_{K(n)})$ satisfies $(E_n(k_0))_*(X)/p \cong (E_n(k_0))_*/p$ as continuous semilinear graded $(E_n(k_0))_*/p$-modules (via an $(E_n(k_0))_*/p$-linear, $\GG_n(k_0)$-equivariant continuous isomorphism) if and only if $r_p(X) = 0$ in $H^1_{\cts}(\GG_n(\overline{k}_0), (A_n/pA_n)^*)$.
+\end{lemma}
+
+\begin{proof}
+Put $S := A_n/pA_n \cong \overline{k}_0[[u_1, \dots, u_{n-1}]]$ with the $\frakn$-adic topology, where $\frakn = (u_1, \dots, u_{n-1})$. Since $\Gamma_{k_0}$ acts on coefficients, $(S^*)^{\Gamma_{k_0}} = (k_0[[u_1, \dots, u_{n-1}]])^* = (A_n^{\fin}/pA_n^{\fin})^*$. Because $S^* = \varprojlim_{j \ge 1} (S/\frakn^j)^*$ is an inverse limit of discrete $\Gamma_{k_0}$-modules with surjective transition maps, inflation--restriction for~\eqref{eq:galois-ses} gives
+\[
+0 \longrightarrow H^1_{\cts}\!\left(\GG_n(k_0),\, (S^*)^{\Gamma_{k_0}}\right) \xrightarrow{\;\infmap\;} H^1_{\cts}\bigl(\GG_n(\overline{k}_0),\, S^*\bigr) \xrightarrow{\;\resmap\;} H^1_{\cts}(\Gamma_{k_0}, S^*)^{\GG_n(k_0)}.
+\]
+In particular, $\infmap$ is injective. Under the multiplicative splitting $S^* \cong \overline{k}_0^\times \times (1 + \frakn)$, the topological generator $\varphi = \Frob_{p^n}$ satisfies: $x \mapsto \varphi(x)x^{-1} = x^{p^n - 1}$ is surjective on $\overline{k}_0^\times$; and on $1 + \frakn$, filtering by $1 + \frakn^j$ ($j \ge 1$) produces graded quotients $\frakn^j/\frakn^{j+1}$ on which $\varphi - 1$ is surjective by Artin--Schreier over $\overline{k}_0$, so completeness yields surjectivity of $u \mapsto \varphi(u)u^{-1}$ on $1 + \frakn$ and hence $H^1_{\cts}(\Gamma_{k_0}, S^*) = 0$. Thus $\infmap$ is an isomorphism.
+
+For any $X \in \Pic^0(\Sp_{K(n)})$, $E_n(k_0) \hat{\otimes} X \simeq E_n(k_0)$ as an $E_n(k_0)$-module (since $A_n^{\fin}$ is local), so multiplication by $p$ is injective on $(E_n(k_0))_*(X)$ and the cofiber sequence $X \xrightarrow{p} X \to X/p$ gives $(E_n(k_0))_*(X/p) \cong (E_n(k_0))_*(X)/p$ as continuous semilinear graded $(E_n(k_0))_*/p$-modules with $\GG_n(k_0)$-action. The isomorphism class of $(E_n(k_0))_0(X)/p$ as a rank-$1$ free continuous semilinear $(A_n^{\fin}/pA_n^{\fin})$-module with $\GG_n(k_0)$-action is a class $c_X \in H^1_{\cts}(\GG_n(k_0), (A_n^{\fin}/pA_n^{\fin})^*)$ whose inflation to $\GG_n(\overline{k}_0)$ is $r_p(X)$. By injectivity of $\infmap$, $r_p(X) = 0$ if and only if $c_X = 0$, meaning $(E_n(k_0))_0(X)/p \cong A_n^{\fin}/pA_n^{\fin}$ via an $(A_n^{\fin}/pA_n^{\fin})$-linear, $\GG_n(k_0)$-equivariant continuous isomorphism; tensoring with the periodicity ring $(E_n(k_0))_*/p$ gives $(E_n(k_0))_*(X)/p \cong (E_n(k_0))_*/p$ as continuous semilinear graded Morava modules.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite-type}]
+\textbf{Part~(1).} Following~\cite[\S12.1 (Proposition~12.1 and Lemma~12.2)]{OAI26}, consider $X/p$. Shifting $X$ to $\Sigma^{-d} X$ shifts homotopy groups by $d$ and leaves finite type unchanged, so assume $X \in \Pic^0(\Sp_{K(n)})$ and $r_p(X) = 0$. Lemma~\ref{lem:modp-basechange} gives
+\[
+(E_n(k_0))_*(X/p) \;\cong\; (E_n(k_0))_*(X)/p \;\cong\; (E_n(k_0))_*/p
+\]
+as continuous semilinear graded $(E_n(k_0))_*/p$-modules with $\GG_n(k_0)$-action. Consider the $K(n)$-local $E_n(k_0)$-Adams spectral sequence for $Y := X/p$:
+\[
+E_2^{s, t}(X/p) \;\cong\; H^s_{\cts}\!\left(\GG_n(k_0),\, (E_n(k_0))_t(X/p)\right) \;\Longrightarrow\; \pi_{t-s}(X/p).
+\]
+Since $E_n(k_0)$ is descendable in $\Sp_{K(n)}$~\cite[Theorem~4.18 and Proposition~10.10]{Mat16}, Heard~\cite[Theorem~4.6, Proposition~4.13, and Remark~4.14]{Hea23} shows that for any $K(n)$-local spectrum $Y$ this completed Amitsur spectral sequence converges strongly and has a uniform horizontal vanishing line: there exist finite $R \ge 2$ and $N \ge 0$, independent of $Y$ and $t$, with $E_R^{s,t}(Y) = 0$ for all $s > N$. Although $X/p$ need not be finite, $E_n(k_0) \hat{\otimes} (X/p) \simeq (E_n(k_0) \hat{\otimes} X)/p$ is dualizable in $\Mod_{E_n(k_0)}(\Sp_{K(n)})$ because $X$ is invertible and $S/p$ is finite. By~\cite[Remark~2.4 and (2.6)]{BBGHPS26} (with $K = \GG_n(k_0)$), together with~\cite[Theorem~1(iii)--(iv) and Appendix~A]{DH04} and~\cite[Proposition~4.13]{Hea23}, the cosimplicial terms are $L_{K(n)}(E_n(k_0)^{\otimes (q+1)} \otimes X/p) \simeq \Map_{\cts}(\GG_n(k_0)^q, (E_n(k_0) \hat{\otimes} X)/p)$. Their homotopy groups form $C^\bullet_{\cts}(\GG_n(k_0); (E_n(k_0))_t(X)/p)$ as in~\cite[\S12.1]{OAI26}, giving
+\[
+E_2^{s, t}(X/p) \;\cong\; H^s_{\cts}\!\left(\GG_n(k_0),\, (E_n(k_0))_t(X)/p\right) \;\cong\; H^s_{\cts}\!\left(\GG_n(k_0),\, \pi_t(E_n(k_0)/p)\right).
+\]
+Every entry $E_2^{s, t}(X/p)$ is finite by~\cite[Corollary~11.4]{OAI26}. Since $E_\infty^{s, t}(X/p) = 0$ for $s > N$, each stem $t - s = j$ contains at most $N + 1$ nonzero $E_\infty$-terms, all finite. Strong convergence therefore implies that $\pi_j(X/p)$ is finite for every $j \in \ZZ$. Every $K(n)$-local spectrum $X$ is derived $p$-complete, so~\cite[Lemma~12.2]{OAI26} shows that $\pi_j(X)$ is a finitely generated $\ZZ_p$-module for every $j \in \ZZ$. Because $\ZZ_p$ is Noetherian, the finite-type objects form a thick subcategory of $\Sp_{K(n)}$. Hence every spectrum in $\Thick(X \otimes \Sp_{(p)}^\omega)$, and notably $L_{K(n)}(X \otimes F)$ for every finite $p$-local $F$, is of finite type.
+
+\medskip\noindent\textbf{Part~(2).} Let $X \in \HH_{n,p}$. Choose $d \in \ZZ$ and $\alpha \in H^1_{\cts}(\GG_1(\overline{k}_0), A_1^{**})$ with
+\[
+\varepsilon(\Sigma^{-d} X) \;=\; \det^*_{\LT}(\alpha) \;\in\; H^1_{\cts}\bigl(\GG_n(\overline{k}_0), A_n^{**}\bigr) \;\subset\; \Pic^{\alg,0}_{n,p}.
+\]
+Then $\Sigma^{-d} X \in \Pic^0(\Sp_{K(n)})$. At height $1$, there are no $u_i$, so $A_1 = W(\overline{k}_0)$ has maximal ideal $\frakm_1 = (p)$ and $A_1^{**} = 1 + pW(\overline{k}_0)$. By~\cite[Theorem~3.7.1 and \S4.3]{BSSW25}, $\det^*_{\LT}$ on $H^1_{\cts}$ is inflation along $\det \colon \GG_n(\overline{k}_0) \to \GG_1(\overline{k}_0)$ followed by the $\GG_n(\overline{k}_0)$-equivariant inclusion $A_1 = W(\overline{k}_0) \hookrightarrow W(\overline{k}_0)[[u_1, \dots, u_{n-1}]] = A_n$. Since $p$ maps to $p$, $A_1^{**}$ lands inside $1 + pA_n = \ker(A_n^* \to (A_n/pA_n)^*)$. Thus the composite
+\[
+H^1_{\cts}\bigl(\GG_1(\overline{k}_0), A_1^{**}\bigr) \xrightarrow{\;\det^*_{\LT}\;} H^1_{\cts}\bigl(\GG_n(\overline{k}_0), A_n^{**}\bigr) \hookrightarrow H^1_{\cts}\bigl(\GG_n(\overline{k}_0), A_n^*\bigr) \longrightarrow H^1_{\cts}\bigl(\GG_n(\overline{k}_0), (A_n/pA_n)^*\bigr)
+\]
+vanishes. Hence $r_p(\Sigma^{-d} X) = 0$, and $X$ is of finite type by Part~(1).
+
+We check the three cases directly.
+
+At height $n = 1$ (any prime $p$), \cite[Lemma~2.9.1 and Remark~2.9.2]{BSSW25} (recovering~\cite{HMS94}) show that $\Pic^{\alg}_{1,p}$ is generated by $\varepsilon(\Sigma S_{K(1)})$ and $H^1_{\cts}(\GG_1(\overline{k}_0), A_1^{**})$. For odd $p$, $\Pic^{\alg}_{1,p} \cong \ZZ_p \oplus \ZZ/(2p - 2)$ with $H^1_{\cts}(\GG_1(\overline{k}_0), A_1^{**}) \cong \ZZ_p$, and the quotient $\ZZ/(2p - 2)$ is generated by the image of $\varepsilon(\Sigma S_{K(1)})$ (which has infinite order and topologically generates $\Pic^{\alg}_{1,p}$~\cite[Remark~2.9.2]{BSSW25}). For $p = 2$, $\Pic^{\alg}_{1,2} \cong \ZZ_2 \oplus (\ZZ/2)^{\oplus 2}$ with $\varepsilon(\Sigma S_{K(1)})$ generating the $\ZZ_2$-summand, so $\Pic^{\alg,0}_{1,2} = H^1_{\cts}(\GG_1(\overline{k}_0), A_1^{**}) = 2\ZZ_2 \oplus (\ZZ/2)^{\oplus 2}$ has quotient $\ZZ/2$ generated by $\varepsilon(\Sigma S_{K(1)})$. Hence $\HH_{1,p} = \Pic(\Sp_{K(1)})$.
+
+When $p > 2$ and $n \ge 2$,~\cite[Theorem~2.4.3, Theorem~2.7.1, Lemma~2.9.1, and~(5.5.3)]{BSSW25} show that $H^1_{\cts}(\GG_1(\overline{k}_0), A_1^{**}) \cong \ZZ_p$, and that $\det^*_{\LT}$ maps it onto the second summand $\ZZ_p$ of $\Pic^{\alg}_{n,p} \cong \ZZ_{n,p} \oplus \ZZ_p$, topologically generated by $\varepsilon(S_{K(n)}[\det]^{\otimes (p-1)})$. Because $\varepsilon(\Sigma S_{K(n)})$ spans $\ZZ \subset \ZZ_{n,p}$ and $\ker(\varepsilon) = \kappa_{n,p}$, we obtain $\HH_{n,p} = \langle \Sigma S_{K(n)}, S_{K(n)}[\det]^{\otimes (p-1)\beta}\;(\beta \in \ZZ_p), \kappa_{n,p} \rangle \cong \ZZ \oplus \ZZ_p \oplus \kappa_{n,p}$ as an abstract abelian group.
+
+When $p = 2$ and $n \ge 2$, \cite[Theorem~2.4.3, Theorem~2.7.1, Lemma~2.9.1, and~(5.5.3)--(5.5.4)]{BSSW25} show that $H^1_{\cts}(\GG_1(\overline{k}_0), A_1^{**}) \cong \ZZ_2 \oplus (\ZZ/2)^{\oplus 2}$. Its image under $\det^*_{\LT}$ is a summand $\ZZ_2 \oplus (\ZZ/2)^{\oplus 2}$ of $\Pic^{\alg}_{n,2}$, topologically generated by $\varepsilon(S_{K(n)}[\det])$ together with the algebraic $2$-torsion $(\ZZ/2)^{\oplus 2}$. For $n \ge 3$, \cite[Proposition~2.8.1]{BSSW25} shows that all three nonzero Carmeli--Schlank--Yanovski algebraic $2$-torsion classes in $\Pic^{\alg}_{n,2}[2] \cong (\ZZ/2)^{\oplus 2}$ lie in $\im(\varepsilon)$. Because $\ZZ_{n,2} \cong \ZZ_2 \oplus \ZZ/(2^n - 1)$ has only odd-order torsion and $\kappa_{n,2}$ is a finite $2$-group by Theorem~\ref{thm:picard}(1), $\HH_{n,2}$ contains topological lifts of all three algebraic $2$-torsion classes and hence all of the $2$-primary torsion in $\Pic(\Sp_{K(n)})$. For $n = 2$, the image $\im(\varepsilon)$ has index at most $2$ in $\Pic^{\alg}_{2,2}$~\cite[\S1.1, Theorem~2.4.3, Remark~2.8.2, and~(5.5.4)]{BSSW25}. Thus $\HH_{2,2}$ contains topological lifts of the two independent algebraic order-two classes in $\det^*_{\LT}(H^1_{\cts}(\GG_1(\overline{k}_0), A_1^{**})[2]) \cap \im(\varepsilon)$ (without asserting that those lifts themselves have order $2$), together with $\kappa_{2,2}$ and all $S_{K(2)}[\det]^{\otimes \beta}$. Finally, by Hopkins--Gross duality~\cite{HG94}, \cite[Theorem~2]{Str00}, we have $(E_n)_*(I_n) \cong \Sigma^{n^2 - n}(E_n)_*[\det]$, so $\Sigma^{-(n^2 - n)} I_n$ has the same algebraic Picard class as $S_{K(n)}[\det]$ and therefore $I_n \in \HH_{n,2}$.
+
+\medskip\noindent\textbf{Part~(3).} This follows from Part~(2) and thickness of the finite-type subcategory in $\Sp_{K(n)}$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+We record two open questions and one conjecture left open by Theorems~\ref{thm:picard}--\ref{thm:pic-spectrum}.
+
+\needspace{5\baselineskip}
+\medskip\noindent\textbf{Open Question 8.1 (Effective bounds for $\kappa_{n,p}$ and $\Br^{\ex}_n$).}\par\smallskip\noindent
+Theorem~\ref{thm:brauer}(2) bounds the filtration length $L_{n,p}(k)$ and exponent $M_{n,p}(k)$ of $\kappa_n^{[k]}$ in terms of the horizontal vanishing parameters $(r_0, N_0)$ of the $K(n)$-local $E_n$-Adams spectral sequence. At small primes, however, the descendability proofs of~\cite{Mat16,Hea23} do not produce closed-form values for $(r_0, N_0)$, and~\cite[Corollary~11.4]{OAI26} gives finiteness without explicit $\FF_p$-dimension bounds for $H^s_{\cts}(\GG_n(\FF_{p^n}); \pi_{2t}(E_n/p))$. What are explicit upper bounds on $(r_0, N_0)$, $|\kappa_{n,p}|$, and $|\Br^{\ex}_n|$ as functions of $(n, p)$ in the wedge $2p - 2 \le n^2 - 1$?
+
+\needspace{5\baselineskip}
+\medskip\noindent\textbf{Open Question 8.2 (Finite-type invertibles outside $\HH_{n,p}$ for $n \ge 3$).}\par\smallskip\noindent
+Theorem~\ref{thm:finite-type} shows that every element of $\HH_{n,p}$ has finite type, leaving open which elements of the $p$-adic suspension factor $\ZZ_{n,p}$ outside $\HH_{n,p}$ have finite type. At height $n = 2$ and $p \ge 5$, Hovey--Strickland~\cite{HS99} and Li~\cite{Li21} gave an exact $p$-adic digit test for $\Sigma^\alpha S_{K(2)}$ ($\alpha \in \ZZ_{2,p}$). Does a similar $p$-adic digit condition characterize finite type for $\Sigma^\alpha S_{K(n)}$ ($\alpha \in \ZZ_{n,p}$) when $n \ge 3$?
+
+\needspace{6\baselineskip}
+\medskip\noindent\textbf{Conjecture 8.3 (Topological finite generation of $\Br^0_n$).}\par\smallskip\noindent
+By Theorem~\ref{thm:brauer}(3), $\Br^{\ex}_n = \Br^0_n \cap F^3\pi_0\Gamma(B\underline{\fpic}(E))$ is always a finite abelian $p$-group. The rest of $\Br^0_n$ comes from $H^2_{\cts}(\GG_n(\FF_{p^n}); E_n(\FF_{p^n})_0^\times)$, unlike $\Br(E_n)$, which contains the infinite subgroup $\Br'(E_n)$ of~\cite{HL17}. Because $E_n(\FF_{p^n})_0^\times \cong \FF_{p^n}^\times \times (1 + \frakm)$ and additive stabilizer cohomology is finitely generated over $\ZZ_p$ by Theorem~\ref{thm:cohom}(1), we conjecture that for every prime $p$ and height $n \ge 1$, the group $H^2_{\cts}(\GG_n(\FF_{p^n}); E_n(\FF_{p^n})_0^\times)$, and hence $\pi_0\Gamma(BG_{\proet}, B\underline{\fpic}(E))$ (and $\Br^0_n$), is a topologically finitely generated profinite abelian group.
+
+\appendix
+
+\section{Cochain Homotopy Check and Unit Groups}\label{app:details}
+
+\subsection{Checking the central cochain homotopy}\label{app:cochain}
+
+Let $G$ be a profinite group, $z \in Z(G)$, and $M$ a topological $G$-module. With $h^{-1} := 0$ and $h^a \colon C^{a+1}_{\cts}(G; M) \to C^a_{\cts}(G; M)$ as in~\eqref{eq:cochain-homotopy}, recall the inhomogeneous coboundary
+\begin{align*}
+(d^a f)(g_1, \dots, g_{a+1}) &\;=\; g_1 \cdot f(g_2, \dots, g_{a+1}) \\
+&\qquad + \sum_{j=1}^{a} (-1)^j f(g_1, \dots, g_j g_{j+1}, \dots, g_{a+1}) + (-1)^{a+1} f(g_1, \dots, g_a).
+\end{align*}
+We check $(d^{a-1} h^{a-1} + h^a d^a)(f) = z \cdot f - f$. For $a = 0$, $h^0 d^0(m) = (d^0 m)(z) = z \cdot m - m$. When $a \ge 1$,
+\[
+(h^a d^a f)(g_1, \dots, g_a) \;=\; \sum_{i=0}^{a} (-1)^i (d^a f)(g_1, \dots, g_i, z, g_{i+1}, \dots, g_a).
+\]
+Compare this sum term by term with $d^{a-1}(h^{a-1} f)$: at $i = 0$ the leading term is $+z \cdot f(g_1, \dots, g_a)$, while for $i \ge 1$ it cancels the $(i - 1)$-st leading term of $d^{a-1}(h^{a-1} f)$; at $i = a$ the trailing term is $(-1)^{2a+1} f(g_1, \dots, g_a) = -f(g_1, \dots, g_a)$, while for $i \le a - 1$ it cancels the $i$-th trailing term of $d^{a-1}(h^{a-1} f)$. The interior terms without $z$ cancel pairwise against $d^{a-1} h^{a-1}$ ($1 \le j < i$ against $(i - 1, j)$ and $i + 2 \le j \le a$ against $(i, j - 1)$, with opposite signs). The terms containing $z$ are $+f(\dots, g_i z, \dots)$ ($1 \le i \le a$, $j = i$) and $-f(\dots, z g_{i+1}, \dots)$ ($0 \le i \le a - 1$, $j = i + 1$); because $z \in Z(G)$, shifting $i \mapsto i - 1$ cancels them as well, leaving $z \cdot f - f$.
+
+\subsection{Proof of Lemma~\ref{lem:units}}\label{app:units}
+
+\begin{proof}[Proof of Lemma~\ref{lem:units}]
+Assume $A \ne 0$ (the case $A = 0$ is trivial). Because $A$ is finitely generated over $\ZZ_p$, it is $p$-adically complete and $A/pA$ is finite Artinian. Lifting orthogonal idempotents from $A/pA$ by Hensel's lemma writes $A \cong \prod_{i=1}^s (A_i, \frakm_i)$ as a product of complete local finite $\ZZ_p$-algebras, with $A^\times \cong \prod_{i=1}^s A_i^\times$ and $\rank_{\ZZ_p}(A) = \sum_{i=1}^s \rank_{\ZZ_p}(A_i)$. Thus we may assume $A = (B, \frakm)$ is local.
+
+Since $B/pB$ is a finite local ring of characteristic $p$, we have $p \in \frakm$, a finite residue field $\kappa = B/\frakm$ of characteristic $p$, and $\frakm^e \subseteq pB$ for some $e \ge 1$, so $B \cong \varprojlim_m B/\frakm^m$. Let $U := 1 + \frakm \cong \varprojlim_m (1 + \frakm)/(1 + \frakm^m)$. Since $U$ is pro-$p$ and $|\kappa^\times| = |\kappa| - 1$ is coprime to $p$, $1 \to U \to B^\times \to \kappa^\times \to 1$ splits as $B^\times \cong \kappa^\times \times U$.
+
+Take $q_0 = p$ for $p > 2$ and $q_0 = 4$ for $p = 2$. We claim
+\begin{equation}\label{eq:pth-power}
+1 + p q_0 B \;\subseteq\; (1 + q_0 B)^p \;\subseteq\; U^p.
+\end{equation}
+Given $y \in p q_0 B$, we define $x_m \in q_0 B$ inductively from $x_0 = 0$ with $(1 + x_m)^p \equiv 1 + y \pmod{p^{m+1} q_0 B}$ and $x_{m+1} \equiv x_m \pmod{p^m q_0 B}$: write $(1 + x_m)^p = 1 + y + p^{m+1} q_0 z_m$ ($z_m \in B$) and set $x_{m+1} = x_m - p^m q_0 z_m \in q_0 B$, so that
+\[
+(1 + x_{m+1})^p \;=\; (1 + x_m)^p - p(1 + x_m)^{p-1} p^m q_0 z_m + \sum_{j=2}^p \binom{p}{j} (1 + x_m)^{p-j} (-p^m q_0 z_m)^j.
+\]
+Since $x_m \in q_0 B$ and $p \mid q_0$, $(1 + x_m)^{p-1} \equiv 1 \pmod{q_0 B}$, so the linear term cancels $p^{m+1} q_0 z_m$ modulo $p^{m+2} q_0 B$. For $2 \le j \le p - 1$, $p \mid \binom{p}{j}$ gives $\binom{p}{j}(p^m q_0)^j \in p^{2m+1} q_0^2 B \subseteq p^{m+2} q_0 B$; for $j = p$, $(p^m q_0)^p \in p^{m+2} q_0 B$ since $q_0^p = p^p \in p^2 q_0 B$ ($p \ge 3$) and $q_0^2 = 16 = 2^2 q_0$ ($p = 2$). Hence $(1 + x_{m+1})^p \equiv 1 + y \pmod{p^{m+2} q_0 B}$, and $x = \lim_m x_m \in q_0 B$ satisfies $(1 + x)^p = 1 + y$, proving~\eqref{eq:pth-power}.
+
+Since $U/(1 + p q_0 B) \hookrightarrow (B/p q_0 B)^\times$ is finite, \eqref{eq:pth-power} implies that $U/U^p$ is finite, so compact Nakayama (Section~\ref{subsec:cohom-fg}) gives $U \cong \ZZ_p^{\oplus d_B} \oplus F_B$ ($F_B$ finite). If $B = B_{\tors}$, then $B$ is finite and $d_B = 0 = \rank_{\ZZ_p}(B)$. Otherwise $\overline{B} = B/B_{\tors}$ is free over $\ZZ_p$ of rank $d = \rank_{\ZZ_p}(B)$, and $1 + p q_0 B \twoheadrightarrow 1 + p q_0 \overline{B}$ has finite kernel $(1 + p q_0 B) \cap (1 + B_{\tors})$, giving $d_B = \rank_{\ZZ_p}(1 + p q_0 \overline{B})$. Putting $v_0 = 1 + v_p(q_0)$ ($2$ for $p > 2$, $3$ for $p = 2$), all $x, y \in p q_0 \overline{B}$ and $m \ge 1$ satisfy
+\[
+v_p(x^m/m) \ge m v_0 - v_p(m) \ge v_0, \qquad v_p(y^m/m!) \ge m v_0 - \frac{m - 1}{p - 1} \ge v_0,
+\]
+both diverging with $m$. Thus $\log(1 + x)$ and $\exp(y)$ induce inverse continuous isomorphisms $1 + p q_0 \overline{B} \cong p q_0 \overline{B} \cong \ZZ_p^{\oplus d}$, so $d_B = d$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+{\footnotesize
+\begin{thebibliography}{BBGHPS26\enspace}
+\raggedright
+
+\bibitem[BSSW25]{BSSW25}
+T.~Barthel, T.~M.~Schlank, N.~Stapleton, and J.~Weinstein,
+\emph{On Hopkins' Picard group},
+arXiv:2407.20958v2 (December 2025),
+\url{https://arxiv.org/abs/2407.20958}
+
+\bibitem[BBGHPS26]{BBGHPS26}
+A.~Beaudry, I.~Bobkova, P.~G.~Goerss, H.-W.~Henn, V.-C.~Pham, and V.~Stojanoska,
+\emph{The exotic $K(2)$-local Picard group at the prime $2$},
+arXiv:2212.07858v3 (February 2026),
+\url{https://arxiv.org/abs/2212.07858}
+
+\bibitem[BS15]{BS15}
+B.~Bhatt and P.~Scholze,
+\emph{The pro-\'etale topology for schemes},
+Ast\'erisque \textbf{369} (2015), 99--201,
+\url{https://arxiv.org/abs/1309.1198}
+
+\bibitem[BLLLSZ24]{BLLLSZ24}
+I.~Bobkova, A.~Lachmann, A.~Li, A.~Lima, V.~Stojanoska, and A.~Y.~Zhang,
+\emph{Bounding the $K(p-1)$-local exotic Picard group at $p > 3$},
+arXiv:2403.15572v2 (July 2024),
+\url{https://arxiv.org/abs/2403.15572}
+
+\bibitem[DH04]{DH04}
+E.~S.~Devinatz and M.~J.~Hopkins,
+\emph{Homotopy fixed point spectra for closed subgroups of the Morava stabilizer groups},
+Topology \textbf{43} (2004), no.~1, 1--47.
+
+\bibitem[GHMR15]{GHMR15}
+P.~G.~Goerss, H.-W.~Henn, M.~Mahowald, and C.~Rezk,
+\emph{On Hopkins' Picard groups for the prime $3$ and chromatic level $2$},
+J.\ Topol.\ \textbf{8} (2015), no.~1, 267--294,
+\url{https://arxiv.org/abs/1210.7033}
+
+\bibitem[Hea23]{Hea23}
+D.~Heard,
+\emph{The $\Sp_{k,n}$-local stable homotopy category},
+Algebr.\ Geom.\ Topol.\ \textbf{23} (2023), no.~8, 3655--3706,
+\url{https://arxiv.org/abs/2108.02486}
+
+\bibitem[HG94]{HG94}
+M.~J.~Hopkins and B.~H.~Gross,
+\emph{The rigid analytic period mapping, Lubin--Tate space, and stable homotopy theory},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{30} (1994), no.~1, 76--86.
+
+\bibitem[HL17]{HL17}
+M.~J.~Hopkins and J.~Lurie,
+\emph{On Brauer groups of Lubin--Tate spectra I},
+preprint (2017).
+
+\bibitem[HMS94]{HMS94}
+M.~J.~Hopkins, M.~Mahowald, and H.~Sadofsky,
+\emph{Constructions of elements in Picard groups},
+in Topology and Representation Theory (Evanston, IL, 1992), Contemp.\ Math.\ \textbf{158}, Amer.\ Math.\ Soc., Providence, RI, 1994, 89--126.
+
+\bibitem[HS99]{HS99}
+M.~Hovey and N.~P.~Strickland,
+\emph{Morava $K$-theories and localisation},
+Mem.\ Amer.\ Math.\ Soc.\ \textbf{139} (1999), no.~666.
+
+\bibitem[Laz65]{Laz65}
+M.~Lazard,
+\emph{Groupes analytiques $p$-adiques},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{26} (1965), 389--603.
+
+\bibitem[Li21]{Li21}
+G.~Li,
+\emph{Invertible spectra of finite type},
+arXiv:2110.08397v1 (October 2021),
+\url{https://arxiv.org/abs/2110.08397}
+
+\bibitem[LZ25]{LZ25}
+G.~Li and N.~Zhang,
+\emph{The inverse limit topology and profinite descent on Picard groups in $K(n)$-local homotopy theory},
+arXiv:2309.05039v3 (April 2025),
+\url{https://arxiv.org/abs/2309.05039}
+
+\bibitem[Mat16]{Mat16}
+A.~Mathew,
+\emph{The Galois group of a stable homotopy theory},
+Adv.\ Math.\ \textbf{291} (2016), 403--541,
+\url{https://arxiv.org/abs/1404.2156}
+
+\bibitem[MS16]{MS16}
+A.~Mathew and V.~Stojanoska,
+\emph{The Picard group of topological modular forms via descent theory},
+Geom.\ Topol.\ \textbf{20} (2016), no.~6, 3133--3217,
+\url{https://arxiv.org/abs/1409.7702}
+
+\bibitem[Mor23]{Mor23}
+I.~Mor,
+\emph{Picard and Brauer groups of $K(n)$-local spectra via profinite Galois descent},
+arXiv:2306.05393v2 (October 2023),
+\url{https://arxiv.org/abs/2306.05393}
+
+\bibitem[OAI26]{OAI26}
+OpenAI,
+\emph{Finite generation for the $K(n)$-local sphere},
+preprint (September 24, 2026),
+\url{https://github.com/openai/math}
+
+\bibitem[Ser97]{Ser97}
+J.-P.~Serre,
+\emph{Galois Cohomology},
+Springer-Verlag, Berlin, 1997.
+
+\bibitem[Str92]{Str92}
+N.~P.~Strickland,
+\emph{On the $p$-adic interpolation of stable homotopy groups},
+in Adams Memorial Symposium on Algebraic Topology, Vol.~2 (Manchester, 1990), LMS Lecture Note Ser.\ \textbf{176}, Cambridge Univ.\ Press, 1992, 45--54.
+
+\bibitem[Str00]{Str00}
+N.~P.~Strickland,
+\emph{Gross--Hopkins duality},
+Topology \textbf{39} (2000), no.~5, 1021--1033,
+\url{https://arxiv.org/abs/math/0011108}
+
+\bibitem[Wei94]{Wei94}
+C.~A.~Weibel,
+\emph{An Introduction to Homological Algebra},
+Cambridge Studies in Advanced Mathematics \textbf{38}, Cambridge Univ.\ Press, 1994.
+
+\end{thebibliography}
+}
+
+\end{document}
